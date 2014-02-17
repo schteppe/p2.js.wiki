@@ -1,1 +1,0 @@
-Welcome to the p2.js wiki!
