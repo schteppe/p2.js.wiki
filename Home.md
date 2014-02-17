@@ -15,7 +15,7 @@
 * [The Demo framework](#wiki-the-demo-framework)
 * [References](#wiki-references)
 
-Welcome to the manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see [releases](https://github.com/schteppe/p2.js/releases)).
+Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see [releases](https://github.com/schteppe/p2.js/releases)).
 
 It's assumed that you are familiar with basic physics concepts, such as mass, force, torque, and impulses. If not, consult Google and/or Wikipedia. p2.js is written in JavaScript, and hence you are also expected to be experienced in JavaScript programming.
 
@@ -105,25 +105,35 @@ var v = p2.vec2.create(),
 
 # Collision
 TODO
+
 # Dynamics
 TODO
+
 # Shapes
 TODO
+
 # Bodies
 TODO
+
 # Constraints
 TODO
+
 # Equations
 TODO
+
 # Events
 TODO
+
 # Materials
 TODO
+
 # World
 TODO
+
 # Solvers
 A solver is an algorithm for solving a linear systems of equations. In p2.js, it resolves constraints, contacts, and friction.
 
+## GSSolver
 There are currently two solvers in p2.js. The most stable one is the [GSSolver](http://schteppe.github.io/p2.js/docs/classes/GSSolver.html). This solver is [iterative](http://en.wikipedia.org/wiki/Iterative_method), which means that it converges to a solution in a number of iterations. In general, more iterations means better solution.
 ```js
 world.solver = new GSSolver();
@@ -131,9 +141,14 @@ world.solver.iterations =  5; // Fast, but contacts might look squishy...
 world.solver.iterations = 50; // Slow, but contacts look good!
 ```
 
+## IslandSolver
+(TODO)
+
 # The Demo framework
 TODO
+
 # Limitations
 TODO
+
 # References
 TODO
