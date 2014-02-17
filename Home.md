@@ -1,11 +1,108 @@
-Welcome to the p2.js manual.
+**Contents**
+* [Core concepts](#wiki-core-concepts)
+* [Hello p2.js](#wiki-hello-p2js)
+* [Math](#wiki-math)
+* [Collision](#wiki-collision)
+* [Dynamics](#wiki-dynamics)
+* [Shapes](#wiki-shapes)
+* [Bodies](#wiki-bodies)
+* [Constraints](#wiki-constraints)
+* [Equations](#wiki-equations)
+* [Events](#wiki-events)
+* [Materials](#wiki-materials)
+* [World](#wiki-world)
+* [Solvers](#wiki-solvers)
+* [The Demo framework](#wiki-the-demo-framework)
+* [References](#wiki-references)
 
-# Introduction
-TODO
+Welcome to the manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see [releases](https://github.com/schteppe/p2.js/releases)).
+
+It's assumed that you are familiar with basic physics concepts, such as mass, force, torque, and impulses. If not, consult Google and/or Wikipedia. p2.js is written in JavaScript, and hence you are also expected to be experienced in JavaScript programming.
+
+If you have questions or feedback, please [create a new issue](https://github.com/schteppe/p2.js).
+# Core concepts
+**Shape** A geometrical shape, such as a sphere or a box.
+
+**Rigid body** A piece of matter that is assumed indefinitely stiff. Any two points in a rigid body are assumed to always be at a constant distance from each other. We may refer to a rigid body by just saying "body". A rigid body has got a shape and a number of physical properties such as mass and inertia.
+
+**Constraint** A constraint is a physical connection that removes degrees of freedom from bodies. In 3D a body has 6 degrees of freedom (three translation coordinates and three rotation coordinates). In 2D, there are 3 (two translational and one rotational). If we take a 3D door and put it on a door hinge we have constrained the door body to the wall. At this point the body can only rotate about the door hinge, so the constraint has removed 5 degrees of freedom.
+
+**Contact constraint** A special constraint designed to prevent penetration of rigid bodies and to simulate friction and restitution. You do not create contact constraints; they are created automatically.
+
+**World** A physics world is a collection of bodies and constraints that interact together.
+
+**Solver** The physics world has a solver that is used to resolve constraints.
+
+**Units** A unit is a way of measuring quantities such as length and time. In p2.js, we use meters-kilogram-second (MKS) units, and radians are used for angles. Do not use pixels for units.
+
 # Hello p2.js!
-TODO
+Let's create a simple physics world, with a dynamic circle on a static plane. We begin with creating the world.
+```js
+var world = new p2.World({
+    gravity:[0,-9.82]
+});
+```
+This creates a [World](http://schteppe.github.io/p2.js/docs/classes/World.html) instance and sets gravity to 9.82 along the negative Y axis.
+
+Now, let's create a circle body.
+```js
+var circleBody = new p2.Body({
+    mass:5,
+    position:[0,10]
+});
+```
+This will create an empty, 5-kilogram body at position x=0, y=10. To make it into a circle, we need to add a [Shape](http://schteppe.github.io/p2.js/docs/classes/Shape.html) to it.
+```js
+var radius = 1;
+var circleShape = new p2.Circle(radius);
+circleBody.addShape(circleShape);
+```
+Now we have created a body and added a circle shape to it. If you start the simulation now, the circle will start falling and never stop. Let's create a plane that it can rest on.
+```js
+var groundShape = new p2.Plane();
+var groundBody = new p2.Body({
+    mass:0
+});
+groundBody.addShape(groundShape);
+```
+By setting mass to zero, we tell the physics engine that the body should be static. By default, the position of a body is at the origin, which is fine for our [Plane](http://schteppe.github.io/p2.js/docs/classes/Plane.html).
+
+Before we can start our simulation, we must add our bodies to the world.
+```js
+world.addBody(circleBody);
+world.addBody(groundBody);
+```
+Now we are ready to integrate the world.
+```js
+var timeStep = 1/60;
+setInterval(function(){
+    world.step(timeStep);
+    console.log("Circle x position: " + circleBody.position[0]);
+    console.log("Circle y position: " + circleBody.position[1]);
+    console.log("Circle angle: " + circleBody.angle);
+}, 1000*timeStep);
+```
+You will get the position and angle of the circle body printed to the console (no graphical output this time). The result might look something like this:
+```js
+Circle x position: 0
+Circle y position: 10
+Circle angle: 0
+Circle x position: 0
+Circle y position: 9
+Circle angle: 0
+...
+Circle x position: 0
+Circle y position: 0.5
+Circle angle: 0
+```
 # Math
-TODO
+p2.js uses the glMatrix math library, with some extensions for [vec2](http://schteppe.github.io/p2.js/docs/classes/vec2.html) and [mat2](http://schteppe.github.io/p2.js/docs/classes/mat2.html). See the [glMatrix documentation](http://glmatrix.net/) for full reference.
+The glMatrix math functions are exposed in the library, so you can use them like this:
+```js
+var v = p2.vec2.create(),
+    m = p2.mat2.create();
+```
+
 # Collision
 TODO
 # Dynamics
@@ -25,7 +122,15 @@ TODO
 # World
 TODO
 # Solvers
-TODO
+A solver is an algorithm for solving a linear systems of equations. In p2.js, it resolves constraints, contacts, and friction.
+
+There are currently two solvers in p2.js. The most stable one is the [GSSolver](http://schteppe.github.io/p2.js/docs/classes/GSSolver.html). This solver is [iterative](http://en.wikipedia.org/wiki/Iterative_method), which means that it converges to a solution in a number of iterations. In general, more iterations means better solution.
+```js
+world.solver = new GSSolver();
+world.solver.iterations =  5; // Fast, but contacts might look squishy...
+world.solver.iterations = 50; // Slow, but contacts look good!
+```
+
 # The Demo framework
 TODO
 # Limitations
