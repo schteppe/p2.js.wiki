@@ -125,7 +125,7 @@ TODO
 
 # Events
 ## Events fired during step
-Some events are fired *during* the execution of ```world.step()```. This is great, because it allows you to modify the behavior of the step. But you have to be careful: if you for example remove a body *during* a step then the world will most likely break apart. Save your removals until after the step is done.
+Some events are fired *during* the execution of ```world.step()```. This is great, because it allows you to modify the behavior of the step. But you have to be careful: if you for example remove a body *during* a step then the world will most likely break apart. Therefore: read the documentation for the events you use, and be careful!
 
 Don't do this:
 ```js
@@ -134,7 +134,7 @@ world.on("beginContact",function(evt){
 });
 ```
 
-Do this instead:
+Instead, you can save the removal until after the step:
 ```js
 var removeBody;
 world.on("beginContact",function(evt){
