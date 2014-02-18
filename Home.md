@@ -110,6 +110,8 @@ TODO
 TODO
 
 # Shapes
+The available shapes are [Capsule](http://schteppe.github.io/p2.js/docs/classes/Capsule.html), [Circle](http://schteppe.github.io/p2.js/docs/classes/Circle.html), [Convex](http://schteppe.github.io/p2.js/docs/classes/Convex.html), [Line](http://schteppe.github.io/p2.js/docs/classes/Line.html), [Particle](http://schteppe.github.io/p2.js/docs/classes/Particle.html), [Plane](http://schteppe.github.io/p2.js/docs/classes/Plane.html), and [Rectangle](http://schteppe.github.io/p2.js/docs/classes/Rectangle.html).
+
 TODO
 
 # Bodies
