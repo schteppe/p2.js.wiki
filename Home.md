@@ -124,7 +124,31 @@ TODO
 TODO
 
 # Events
-TODO
+## Events fired during step
+Some events are fired *during* the execution of ```world.step()```. This is great, because it allows you to modify the behavior of the step. But you have to be careful: if you for example remove a body *during* a step then the world will most likely break apart. Save your removals until after the step is done.
+
+Don't do this:
+```js
+world.on("beginContact",function(evt){
+    world.remove(evt.bodyA); // BAD!
+});
+```
+
+Do this instead:
+```js
+var removeBody;
+world.on("beginContact",function(evt){
+    removeBody = evt.bodyA;
+});
+// Simulation loop
+setInterval(function(){
+    world.step(timeStep);
+    if(removeBody){
+        world.remove(removeBody); // GOOD!
+        removeBody = null;
+    }
+},1/60*1000);
+```
 
 # Materials
 TODO
