@@ -128,7 +128,31 @@ TODO
 TODO
 
 # World
-TODO
+## Gravity
+Gravity is global in the World, and it will be applied to all bodies each time step. You can set and get the current gravity vector from ```world.gravity```.
+```js
+world.gravity[0] = 0;     // x
+world.gravity[1] = -9.82; // y
+// or:
+p2.vec2.set(world.gravity,0,-9.82);
+```
+There are times when you don't want to apply gravity to all bodies. In this case you must turn off global gravity and start applying gravity force yourself.
+```js
+// Turn off global gravity
+world.applyGravity=false;
+
+// Keep track of which bodies you want to apply gravity on:
+var gravityBodies=[body1,body2,body3];
+
+// And just before running world.step(), do this:
+var gravity = p2.vec2.fromValues(0,-9.82),
+    gravityForce = p2.vec2.create();
+for(var i=0; i<gravityBodies.length; i++){
+    var b =  gravityBodies[i];
+    p2.vec2.scale(gravityForce,gravity,b.mass); // F_gravity = m*g
+    p2.vec2.add(b.force,b.force,gravityForce);  // F_body += F_gravity
+}
+```
 
 # Solvers
 A solver is an algorithm for solving a linear systems of equations. In p2.js, it resolves constraints, contacts, and friction.
