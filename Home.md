@@ -112,7 +112,33 @@ TODO
 # Shapes
 The available shapes are [Capsule](http://schteppe.github.io/p2.js/docs/classes/Capsule.html), [Circle](http://schteppe.github.io/p2.js/docs/classes/Circle.html), [Convex](http://schteppe.github.io/p2.js/docs/classes/Convex.html), [Line](http://schteppe.github.io/p2.js/docs/classes/Line.html), [Particle](http://schteppe.github.io/p2.js/docs/classes/Particle.html), [Plane](http://schteppe.github.io/p2.js/docs/classes/Plane.html), and [Rectangle](http://schteppe.github.io/p2.js/docs/classes/Rectangle.html).
 
-TODO
+## Filtering shape collisions
+You can use bit masks to enable or disable collisions between individual groups of shapes. For a full explanation, see [this tutorial](http://www.aurelienribon.com/blog/2011/07/box2d-tutorial-collision-filtering/).
+```js
+// Setup bits for each available group
+var PLAYER = Math.pow(2,0),
+    ENEMY =  Math.pow(2,1),
+    GROUND = Math.pow(2,2)
+
+// Put shapes into their groups
+player1Shape.collisionGroup = PLAYER;
+player2Shape.collisionGroup = PLAYER;
+enemyShape  .collisionGroup = ENEMY;
+groundShape .collisionGroup = GROUND;
+
+// Assign groups that each shape collide with.
+// Note that the players can collide with ground and enemies, but not with other players.
+player1Shape.collisionMask = ENEMY | GROUND;
+player2Shape.collisionMask = ENEMY | GROUND;
+enemyShape  .collisionMask = PLAYER | GROUND;
+groundShape .collisionMask = PLAYER | ENEMY;
+
+// How collision check is done:
+if(shapeA.collisionGroup & shapeB.collisionMask)!=0 && (shapeB.collisionGroup & shapeA.collisionMask)!=0){
+    // The shapes will collide
+}
+```
+In JavaScript, you can use 32 valid groups (```Math.pow(2,0)``` up to ```Math.pow(2,31)```). However, group ```Math.pow(2,0)``` won't collide with any other shape group, and group ```Math.pow(2,31)``` will collide with all other groups.
 
 # Bodies
 TODO
