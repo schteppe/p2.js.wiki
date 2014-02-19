@@ -132,16 +132,17 @@ player1Shape.collisionMask = ENEMY | GROUND;
 player2Shape.collisionMask = ENEMY | GROUND;
 enemyShape  .collisionMask = PLAYER | GROUND;
 groundShape .collisionMask = PLAYER | ENEMY;
-
-// How collision check is done:
+```
+This is how the collision filter check is done between two shapes:
+```js
 if(shapeA.collisionGroup & shapeB.collisionMask)!=0 && (shapeB.collisionGroup & shapeA.collisionMask)!=0){
-    // The shapes will collide
+    // The shapes can collide
 }
 ```
 In JavaScript, you can use 32 valid groups (```Math.pow(2,0)``` up to ```Math.pow(2,31)```). However, group ```Math.pow(2,0)``` won't collide with any other shape group, and group ```Math.pow(2,31)``` will collide with all other groups.
 
 # Bodies
-TODO
+## Motion states
 
 # Constraints
 TODO
@@ -218,7 +219,25 @@ world.solver.iterations = 50; // Slow, but contacts look good!
 ```
 
 ## IslandSolver
-(TODO)
+Instead of solving the whole system at once, one can split it into independent parts (called "islands") and solve them independently. This has most benefit if the islands can be solved in parallel, but it still has some advantages when solving serially.
+
+## Solver parameters
+The solver parameters are set on the Equation objects. You provide constraint stiffness and relaxation, like so:
+```js
+equation.stiffness = 1e8;
+equation.relaxation = 4;
+equation.updateSpookParams(timeStep);
+```
+You can think of stiffness as the stiffness of a spring, which gives a force ```F=-k*x``` where x is the displacement of the spring. Relaxation is corresponds to the number of time steps you need to take to stabilize the constraint (larger value leads to a softer contact).
+
+The mostly central equation types are ContactEquation and FrictionEquation. These equations are automatically created as contacts appear in your scene. To change the stiffness and relaxation of these, use the following ContactMaterial properties.
+```js
+contactMaterial.stiffness = 1e8;
+contactMaterial.relaxation = 3;
+contactMaterial.frictionStiffness = 1e8;
+contactMaterial.frictionRelaxation = 3;
+```
+You can also set stiffness and relaxation on Constraint equations. Just loop over all its equations one by one.
 
 # The Demo framework
 TODO
