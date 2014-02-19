@@ -142,8 +142,25 @@ if(shapeA.collisionGroup & shapeB.collisionMask)!=0 && (shapeB.collisionGroup & 
 In JavaScript, you can use 32 valid groups (```Math.pow(2,0)``` up to ```Math.pow(2,31)```). However, group ```Math.pow(2,0)``` won't collide with any other shape group, and group ```Math.pow(2,31)``` will collide with all other groups.
 
 # Bodies
-## Motion states
 
+## Motion states
+The body can have one of three motion states, ```Body.STATIC```, ```Body.KINEMATIC```, and ```Body.DYNAMIC```.
+* Dynamic bodies interact with all other bodies and can move.
+* Static bodies do not move, but interact with dynamic bodies.
+* Kinematic bodies can be controlled via velocity, but they behave like static bodies otherwise.
+
+## Mass properties
+The body has mass and inertia. You can set the body mass when you create the body, or change it dynamically during simulation.
+```js
+var body = new p2.Body({
+  mass = 3
+});
+```
+```js
+// Dynamically
+body.mass = 1;
+body.updateMassProperties();
+```
 # Constraints
 TODO
 
