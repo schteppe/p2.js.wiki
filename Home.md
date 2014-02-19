@@ -15,7 +15,7 @@
 * [The Demo framework](#wiki-the-demo-framework)
 * [References](#wiki-references)
 
-Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see [releases](https://github.com/schteppe/p2.js/releases)).
+Welcome to the p2.js manual. This manual is supposed to cover the things that the [automatically generated documentation](http://schteppe.github.io/p2.js/docs) don't. It should cover the majority of the p2.js API from the latest release (see [releases](https://github.com/schteppe/p2.js/releases)).
 
 It's assumed that you are familiar with basic physics concepts, such as mass, force, torque, and impulses. If not, consult Google and/or Wikipedia. p2.js is written in JavaScript, and hence you are also expected to be experienced in JavaScript programming.
 
