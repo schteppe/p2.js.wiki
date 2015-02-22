@@ -6,8 +6,12 @@
 
 ## Other
 
-* [Surrealistic Animal Chat Room](http://vimeo.com/88571485) by NYPL Labs & Ellen Weinstein collaboration for Bit by Bit
-* [PythonJS](http://pyppet.blogspot.se/2014/03/pythonjs-086-released.html) by Harts Antler
-* [Piko Kinectify](http://bumbu.ru/animating-a-kinect-player-with-javascript/) (see [this blog post](https://github.com/bumbu/Piko-Kinectify))
-* [Phaser Pinball](http://georgiee.github.io/phaserpinball/) by [georgiee](https://github.com/georgiee) ([source](https://github.com/georgiee/phaserpinball/))
+* [Google I/O 2015 Experiment](http://www.chromeexperiments.com/detail/io-2015-experiment)
+* [Pixilights, a Christmas Experiment](http://christmasexperiments.com/experiments/xps/11/) by Mat Groves
 * [Super-snowman](http://super-snowman.com)
+* [Phaser Pinball](http://georgiee.github.io/phaserpinball/) by [georgiee](https://github.com/georgiee) ([source](https://github.com/georgiee/phaserpinball/))
+* [Piko Kinectify](http://bumbu.ru/animating-a-kinect-player-with-javascript/) (see [this blog post](https://github.com/bumbu/Piko-Kinectify))
+* [PythonJS](http://pyppet.blogspot.se/2014/03/pythonjs-086-released.html) by Harts Antler
+* [Surrealistic Animal Chat Room](http://vimeo.com/88571485) by NYPL Labs & Ellen Weinstein collaboration for Bit by Bit
+
+
