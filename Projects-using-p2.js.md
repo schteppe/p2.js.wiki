@@ -14,3 +14,4 @@
 * [PythonJS](http://pyppet.blogspot.se/2014/03/pythonjs-086-released.html) by Harts Antler
 * [Surrealistic Animal Chat Room](http://vimeo.com/88571485) by NYPL Labs & Ellen Weinstein collaboration for Bit by Bit
 * [Super Mario clone](https://twitter.com/schteppe/status/571381770597367808?s=09) by schteppe
+* [PhysicsToy](http://www.physicstoy.com/) by schteppe
