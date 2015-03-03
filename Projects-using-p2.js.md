@@ -16,4 +16,4 @@
 * [Super Mario clone](https://twitter.com/schteppe/status/571381770597367808?s=09) by schteppe
 * [PhysicsToy](http://www.physicstoy.com/) by schteppe
 * [Volley](https://github.com/mohebifar/volley) Volleyball game made with Phaser.
-* [Descensus](https://play.google.com/store/apps/details?id=nz.co.booleanoperations.descensus) Android game by Boolean Operations
+* Descensus: Game by Boolean Operations for [Android](https://play.google.com/store/apps/details?id=nz.co.booleanoperations.descensus) and [browser](http://booleanoperations.co.nz/descensus/)
