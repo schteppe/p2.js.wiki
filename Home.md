@@ -143,8 +143,8 @@ In JavaScript, you can use 32 valid groups (```Math.pow(2,0)``` up to ```Math.po
 
 # Bodies
 
-## Motion states
-The body can have one of three motion states, ```Body.STATIC```, ```Body.KINEMATIC```, and ```Body.DYNAMIC```.
+## Body types
+The body can be one of three types, ```Body.STATIC```, ```Body.KINEMATIC```, and ```Body.DYNAMIC```.
 * Dynamic bodies interact with all other bodies and can move.
 * Static bodies do not move, but interact with dynamic bodies.
 * Kinematic bodies can be controlled via velocity, but they behave like static bodies otherwise.
@@ -153,7 +153,7 @@ The body can have one of three motion states, ```Body.STATIC```, ```Body.KINEMAT
 The body has mass and inertia. You can set the body mass when you create the body, or change it dynamically during simulation.
 ```js
 var body = new p2.Body({
-  mass = 3
+  mass: 3
 });
 ```
 ```js
@@ -168,6 +168,16 @@ TODO
 TODO
 
 # Events
+
+## postStep
+The ```postStep``` event is probably where you want to apply forces on your bodies, since the forces are set to zero after each step.
+
+```js
+world.on("postStep", function(){
+    body.force[0] -= 10 * body.position[0];
+});
+```
+
 ## Events fired during step
 Some events are fired *during* the execution of ```world.step()```. This is great, because it allows you to modify the behavior of the step. But you have to be careful: if you for example remove a body *during* a step then the world will most likely break apart. Therefore: read the documentation for the events you use, and be careful!
 
