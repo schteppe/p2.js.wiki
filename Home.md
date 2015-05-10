@@ -96,11 +96,12 @@ Circle y position: 0.5
 Circle angle: 0
 ```
 # Math
-p2.js uses the glMatrix math library, with some extensions for [vec2](http://schteppe.github.io/p2.js/docs/classes/vec2.html) and [mat2](http://schteppe.github.io/p2.js/docs/classes/mat2.html). See the [glMatrix documentation](http://glmatrix.net/) for full reference.
-The glMatrix math functions are exposed in the library, so you can use them like this:
+p2.js uses an own, stripped version of the glMatrix math library. The p2 vector methods are documented [here](http://schteppe.github.io/p2.js/docs/classes/vec2.html). See the [glMatrix documentation](http://glmatrix.net/) for full reference.
+The glMatrix math functions are exposed through the library, so you can use them like this:
+
 ```js
-var v = p2.vec2.create(),
-    m = p2.mat2.create();
+var force = p2.vec2.fromValues(1,0);
+p2.vec2.add(body.force, body.force, force); // body.force += force
 ```
 
 # Collision
@@ -267,10 +268,20 @@ contactMaterial.frictionRelaxation = 3;
 You can also set stiffness and relaxation on Constraint equations. Just loop over all its equations one by one.
 
 # The Demo framework
-TODO
+To make it simple to debug and test the features of p2.js, a custom rendering library was made. This library is completely separated from p2.js, so you can replace it with your own renderer.
+
+The demo framework has an interactive menu to the right. Use it to
+
+* Interact with objects via the mouse (pick and pull)
+* Create new objects on the fly
+* Pause and play simulation
+* Manually stepping through the simulation
+* Control simulation parameters such as step size, max sub steps, etc.
+* Change gravity
+* Tweak global solver parameters (iterations, stiffness, relaxation, tolerance)
 
 # Limitations
 TODO
 
 # References
-TODO
+p2.js is based on the literature from the course [Visual Interactive Simulation](http://www8.cs.umu.se/kurser/5DV058/) at Umeå University. Dive into the course readings and lab information if you want to know more about how the physics engine works!
