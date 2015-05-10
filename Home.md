@@ -351,8 +351,17 @@ world.solver.iterations =  5; // Fast, but contacts might look squishy...
 world.solver.iterations = 50; // Slow, but contacts look good!
 ```
 
-## IslandSolver
-Instead of solving the whole system at once, one can split it into independent parts (called "islands") and solve them independently. This has most benefit if the islands can be solved in parallel, but it still has some advantages when solving serially.
+## Island solving
+Instead of solving the whole system at once, one can split it into independent parts (called "islands") and solve them independently.
+
+This has most benefit if the islands can be solved in parallel, but it still has advantages when solving serially in a single thread, especially when the solver tolerance is larger than zero. The solver can then bail out very early for some islands of the simulation while other islands gets more iterations.
+
+```js
+var world = new p2.World({
+    islandSplit: true
+});
+world.solver.tolerance = 0.01;
+```
 
 ## Solver parameters
 The solver parameters are set on the Equation objects. You provide constraint stiffness and relaxation, like so:
