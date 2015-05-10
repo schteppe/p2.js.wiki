@@ -206,7 +206,33 @@ setInterval(function(){
 ```
 
 # Materials
-TODO
+Materials are set per shape. Let's create two circles, one made of ice and one made of steel.
+
+```js
+var iceMaterial = new p2.Material();
+var steelMaterial = new p2.Material();
+
+var iceCircleShape = new p2.Circle(0.5);
+var steelCircleShape = new p2.Circle(0.5);
+
+iceCircleShape.material = iceMaterial;
+steelCircleShape.material = steelMaterial;
+```
+
+When two materials meet, phenomena like friction and restitution occur. You can look up friction values for different [material pairs on wikipedia](http://en.wikipedia.org/wiki/Friction#Approximate_coefficients_of_friction). In our case with ice and steel, we can see that the friction value is ```0.03```.
+
+To define the friction and restitution for a material pair in p2.js, you must create a ```ContactMaterial```.
+
+```js
+var iceSteelContactMaterial = new p2.ContactMaterial(iceMaterial, steelMaterial, {
+    friction : 0.03
+});
+world.addContactMaterial(iceSteelContactMaterial);
+```
+
+The [ContactMaterial](http://schteppe.github.io/p2.js/docs/classes/ContactMaterial.html) holds many other properties such as restitution and surface velocity.
+
+If there is a contact between to shapes that don't have a ```ContactMaterial```, then a default contact material is used. This contact material can be reached via ```world.defaultContactMaterial```.
 
 # World
 ## Gravity
