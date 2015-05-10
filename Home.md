@@ -327,13 +327,14 @@ Another thing that p2.js does is interpolation of movement. If you pass all thre
 ### Example
 ```js
 var maxSubSteps = 10;
+var fixedTimeStep = 1 / 60;
 var lastTimeSeconds;
 function animate(t){
     requestAnimationFrame(animate);
     var timeSeconds = t / 1000;
     lastTimeSeconds = lastTimeSeconds || timeSeconds;
     var timeSinceLastCall = timeSeconds - lastTimeSeconds;
-    world.step(fixedTimeStep, deltaTime, maxSubSteps);
+    world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);
     renderBody(body.interpolatedPosition, body.interpolatedAngle);
 }
 requestAnimationFrame(animate);
