@@ -150,6 +150,24 @@ The body can be one of three types, ```Body.STATIC```, ```Body.KINEMATIC```, and
 * Static bodies do not move, but interact with dynamic bodies.
 * Kinematic bodies can be controlled via velocity, but they behave like static bodies otherwise.
 
+```js
+// By setting the mass of a body to a nonzero number, the body
+// will become dynamic and will move and interact with other bodies.
+var dynamicBody = new Body({
+    mass : 1
+});
+console.log(dynamicBody.type == Body.DYNAMIC); // true
+
+// Bodies are static if mass is not specified or zero. Static bodies will never move.
+var staticBody = new Body();
+console.log(staticBody.type == Body.STATIC); // true
+
+// Kinematic bodies will only move if you change their velocity.
+var kinematicBody = new Body({
+    type: Body.KINEMATIC
+});
+```
+
 ## Mass properties
 The body has mass and inertia. You can set the body mass when you create the body, or change it dynamically during simulation.
 ```js
