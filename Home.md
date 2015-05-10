@@ -203,7 +203,7 @@ Some events are fired *during* the execution of ```world.step()```. This is grea
 Don't do this:
 ```js
 world.on("beginContact",function(evt){
-    world.remove(evt.bodyA); // BAD!
+    world.removeBody(evt.bodyA); // BAD!
 });
 ```
 
@@ -217,7 +217,7 @@ world.on("beginContact",function(evt){
 setInterval(function(){
     world.step(timeStep);
     if(removeBody){
-        world.remove(removeBody); // GOOD!
+        world.removeBody(removeBody); // GOOD!
         removeBody = null;
     }
 },1/60*1000);
@@ -277,6 +277,66 @@ for(var i=0; i<gravityBodies.length; i++){
     p2.vec2.scale(gravityForce,gravity,b.mass); // F_gravity = m*g
     p2.vec2.add(b.force,b.force,gravityForce);  // F_body += F_gravity
 }
+```
+
+## Stepping the world
+When you simply want to move the simulation forward in time, you run ```world.step(fixedTimeStep)```, where ```fixedTimeStep``` is the "resolution" of your physics simulation.
+
+```js
+var fixedTimeStep = 1 / 60;
+requestAnimationFrame(function animloop(timeMilliseconds){
+    requestAnimationFrame(animloop);
+    world.step(fixedTimeStep);
+});
+```
+
+If you try using this method in your rendering loop, you'll soon notice that the speed of objects will depend on the frame rate in which you are running your simulation. On mobile devices, the framerate is often capped to 30Hz instead of 60Hz that you get on desktop. Luckily, p2.js has you covered!
+
+The full signature of ```World.prototype.step``` is:
+
+```js
+world.step(
+   fixedTimeStep,
+   timeSinceLastCall,
+   maxSubSteps
+);
+```
+
+
+If you pass all three parameters, p2.js will make sure that your simulation runs at the same pace at every frame rate. But how does this work?
+
+You've already used the first parameter. Each time p2.js moves the time forward, it will progress its internal physics clock by this value. If you only pass this parameter, p2.js will take a single fixed step forward in time and use this time step.
+
+The second parameter, ```timeSinceLastCall```, is simply the delta time since you last called the method. p2.js has an internal "wall clock" that it will accumulate this value onto.
+
+When you call the method with three arguments, p2.js will do fixed steps until the "physics clock" is in sync with the "wall clock". This is the trick to get framerate independence. The last parameter should be self-explanatory: it's the maximum number of fixed steps to use for each step() call.
+
+It's important that ```timeSinceLastCall``` is always less than ```maxSubSteps * fixedTimeStep```, otherwise you are losing time.
+
+Note that the time values are measured in seconds, and not milliseconds. A common and easy mistake is to just pass it the value passed by ```requestAnimationFrame```, ```Date.now()``` or ```performance.now()```.  This mistake can give strange results such as: No framerate dependence no matter what you do. Objects not moving at all until you apply a huge force and then they give huge acceleration. Simply divide the time by ```1000``` before passing to step().
+
+### fixedTimeStep size
+
+By decreasing the size of fixedTimeStep, you are increasing the "resolution" of the simulation.
+If you are finding that your objects are moving very fast and escaping from your walls instead of colliding with them, then one way to help fix this problem is by decreasing ```fixedTimeStep```. If you do this, then you will need to increase ```maxSubSteps``` to ensure that ```timeSinceLastCall < maxSubSteps * fixedTimeStep```.
+
+### Interpolation
+
+Another thing that p2.js does is interpolation of movement. If you pass all three parameters to world.step(), then you'll get an interpolated position for each ```Body``` via ```body.interpolatedPosition``` and ```body.interpolatedAngle```. The movement will look a lot smoother if you use these values for rendering instead of ```.position``` and ```.angle```.
+
+### Example
+```js
+var maxSubSteps = 10;
+var lastTimeSeconds;
+function animate(t){
+    requestAnimationFrame(animate);
+    var timeSeconds = t / 1000;
+    lastTimeSeconds = lastTimeSeconds || timeSeconds;
+    var timeSinceLastCall = timeSeconds - lastTimeSeconds;
+    world.step(fixedTimeStep, deltaTime, maxSubSteps);
+    renderBody(body.interpolatedPosition, body.interpolatedAngle);
+}
+requestAnimationFrame(animate);
 ```
 
 # Solvers
