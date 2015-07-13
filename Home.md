@@ -53,8 +53,7 @@ var circleBody = new p2.Body({
 ```
 This will create an empty, 5-kilogram body at position x=0, y=10. To make it into a circle, we need to add a [Shape](http://schteppe.github.io/p2.js/docs/classes/Shape.html) to it.
 ```js
-var radius = 1;
-var circleShape = new p2.Circle(radius);
+var circleShape = new p2.Circle({ radius: 1 });
 circleBody.addShape(circleShape);
 ```
 Now we have created a body and added a circle shape to it. If you start the simulation now, the circle will start falling and never stop. Let's create a plane that it can rest on.
@@ -80,7 +79,7 @@ setInterval(function(){
     console.log("Circle x position: " + circleBody.position[0]);
     console.log("Circle y position: " + circleBody.position[1]);
     console.log("Circle angle: " + circleBody.angle);
-}, 1000*timeStep);
+}, 1000 * timeStep);
 ```
 You will get the position and angle of the circle body printed to the console (no graphical output this time). The result might look something like this:
 ```js
@@ -95,8 +94,9 @@ Circle x position: 0
 Circle y position: 0.5
 Circle angle: 0
 ```
+
 # Math
-p2.js uses an own, stripped version of the glMatrix math library. The p2 vector methods are documented [here](http://schteppe.github.io/p2.js/docs/classes/vec2.html). See the [glMatrix documentation](http://glmatrix.net/) for full reference.
+p2.js uses an own, stripped version of the [glMatrix](http://glmatrix.net/) math library. The p2 vector methods are documented [here](http://schteppe.github.io/p2.js/docs/classes/vec2.html).
 The glMatrix math functions are exposed through the library, so you can use them like this:
 
 ```js
@@ -111,7 +111,7 @@ TODO
 TODO
 
 # Shapes
-The available shapes are [Capsule](http://schteppe.github.io/p2.js/docs/classes/Capsule.html), [Circle](http://schteppe.github.io/p2.js/docs/classes/Circle.html), [Convex](http://schteppe.github.io/p2.js/docs/classes/Convex.html), [Line](http://schteppe.github.io/p2.js/docs/classes/Line.html), [Particle](http://schteppe.github.io/p2.js/docs/classes/Particle.html), [Plane](http://schteppe.github.io/p2.js/docs/classes/Plane.html), and [Rectangle](http://schteppe.github.io/p2.js/docs/classes/Rectangle.html).
+The available shapes are [Box](http://schteppe.github.io/p2.js/docs/classes/Box.html), [Capsule](http://schteppe.github.io/p2.js/docs/classes/Capsule.html), [Circle](http://schteppe.github.io/p2.js/docs/classes/Circle.html), [Convex](http://schteppe.github.io/p2.js/docs/classes/Convex.html), [Heightfield](http://schteppe.github.io/p2.js/docs/classes/Heightfield.html), [Line](http://schteppe.github.io/p2.js/docs/classes/Line.html), [Particle](http://schteppe.github.io/p2.js/docs/classes/Particle.html) and [Plane](http://schteppe.github.io/p2.js/docs/classes/Plane.html).
 
 ## Filtering shape collisions
 You can use bit masks to enable or disable collisions between individual groups of shapes. For a full explanation, see [this tutorial](http://www.aurelienribon.com/blog/2011/07/box2d-tutorial-collision-filtering/).
