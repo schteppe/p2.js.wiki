@@ -230,8 +230,8 @@ Materials are set per shape. Let's create two circles, one made of ice and one m
 var iceMaterial = new p2.Material();
 var steelMaterial = new p2.Material();
 
-var iceCircleShape = new p2.Circle(0.5);
-var steelCircleShape = new p2.Circle(0.5);
+var iceCircleShape = new p2.Circle({ radius: 0.5 });
+var steelCircleShape = new p2.Circle({ radius: 0.5 });
 
 iceCircleShape.material = iceMaterial;
 steelCircleShape.material = steelMaterial;
