@@ -283,7 +283,7 @@ for(var i=0; i<gravityBodies.length; i++){
 When you simply want to move the simulation forward in time, you run ```world.step(fixedTimeStep)```, where ```fixedTimeStep``` is the "resolution" of your physics simulation.
 
 ```js
-// Fail!
+// Framerate dependent - Fail!
 var fixedTimeStep = 1 / 60;
 requestAnimationFrame(function animloop(timeMilliseconds){
     requestAnimationFrame(animloop);
@@ -291,7 +291,7 @@ requestAnimationFrame(function animloop(timeMilliseconds){
 });
 ```
 
-If you try using this method in your rendering loop, you'll soon notice that the speed of objects will depend on the frame rate in which you are running your simulation. On mobile devices, the framerate is often capped to 30Hz instead of 60Hz that you get on desktop. Luckily, p2.js has you covered!
+If you try using this method in your rendering loop, you'll soon notice that the speed of objects will depend on the frame rate in which you are running your simulation. On mobile devices, the framerate is often capped to 30Hz instead of 60Hz that you get on desktop. Therefore, objects will move slower on mobile than on desktop. Luckily, p2.js has you covered!
 
 The full signature of ```World.prototype.step``` is:
 
