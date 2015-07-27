@@ -310,7 +310,10 @@ If you pass all three parameters, p2.js will make sure that your simulation runs
 var fixedTimeStep = 1 / 60, maxSubSteps = 10, lastTimeMilliseconds;
 requestAnimationFrame(function animloop(timeMilliseconds){
     requestAnimationFrame(animloop);
-    var timeSinceLastCall = timeMilliseconds !== undefined && lastTimeMilliseconds !== undefined ? (timeMilliseconds - lastTimeMilliseconds) / 1000 : 0;
+    var timeSinceLastCall = 0;
+    if(timeMilliseconds !== undefined && lastTimeMilliseconds !== undefined){
+        timeSinceLastCall = (timeMilliseconds - lastTimeMilliseconds) / 1000;
+    }
     world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);
     lastTimeMilliseconds = timeMilliseconds;
 }
