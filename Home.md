@@ -283,6 +283,7 @@ for(var i=0; i<gravityBodies.length; i++){
 When you simply want to move the simulation forward in time, you run ```world.step(fixedTimeStep)```, where ```fixedTimeStep``` is the "resolution" of your physics simulation.
 
 ```js
+// Fail!
 var fixedTimeStep = 1 / 60;
 requestAnimationFrame(function animloop(timeMilliseconds){
     requestAnimationFrame(animloop);
@@ -302,8 +303,20 @@ world.step(
 );
 ```
 
+If you pass all three parameters, p2.js will make sure that your simulation runs at the same pace at every frame rate.
 
-If you pass all three parameters, p2.js will make sure that your simulation runs at the same pace at every frame rate. But how does this work?
+```js
+// Frame rate independent! Success!
+var fixedTimeStep = 1 / 60, maxSubSteps = 10, lastTimeMilliseconds;
+requestAnimationFrame(function animloop(timeMilliseconds){
+    requestAnimationFrame(animloop);
+    var timeSinceLastCall = timeMilliseconds !== undefined && lastTimeMilliseconds !== undefined ? (timeMilliseconds - lastTimeMilliseconds) / 1000 : 0;
+    world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);
+    lastTimeMilliseconds = timeMilliseconds;
+}
+```
+
+But how does this work?
 
 You've already used the first parameter. Each time p2.js moves the time forward, it will progress its internal physics clock by this value. If you only pass this parameter, p2.js will take a single fixed step forward in time and use this time step.
 
