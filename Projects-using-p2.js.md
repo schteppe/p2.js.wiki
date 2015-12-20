@@ -9,7 +9,7 @@
 ## Other
 
 * [Google I/O 2015 Experiment](http://www.chromeexperiments.com/detail/io-2015-experiment)
-* [Pixilights, a Christmas Experiment](http://christmasexperiments.com/experiments/xps/11/) by Mat Groves
+* [Pixilights, a Christmas Experiment](http://www.goodboydigital.com/pixijs/pixilights/) by Mat Groves
 * [Super-snowman](http://super-snowman.com)
 * [Phaser Pinball](http://georgiee.github.io/phaserpinball/) by [georgiee](https://github.com/georgiee) ([source](https://github.com/georgiee/phaserpinball/))
 * [Piko Kinectify](http://bumbu.ru/animating-a-kinect-player-with-javascript/) (see [this blog post](https://github.com/bumbu/Piko-Kinectify))
