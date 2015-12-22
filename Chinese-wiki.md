@@ -1,4 +1,5 @@
-Contents
+# 主页
+
 # 内容导航
 
 Core concepts核心概念
@@ -30,6 +31,8 @@ Solvers求解器
 The Demo framework  demo的代码框架
 
 References 说明
+
+***
 
 
 Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see releases).
@@ -92,10 +95,10 @@ Now, let's create a circle body.
 
 现在，我们就来创建一个圆形刚体吧。
 
-`var circleBody = new p2.Body({`
-    `mass:5,`
-    `position:[0,10]`
-`});`
+ var circleBody = new p2.Body({
+     mass:5,
+     position:[0,10]`
+ });
 
 This will create an empty, 5-kilogram body at position x=0, y=10. To make it into a circle, we need to add a Shape to it.
 
