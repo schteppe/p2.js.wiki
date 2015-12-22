@@ -1,1 +1,420 @@
-痴
+Contents# 内容导航
+
+Core concepts核心概念
+Hello p2.js
+Math
+Collision碰撞
+Dynamics动力
+Shapes形状
+Bodies刚体
+Constraints约束
+Equations均势
+Events事件
+Materials材质
+World世界
+Solvers求解器
+The Demo framework  demo的代码框架
+References 说明
+
+Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see releases).
+欢迎使用p2.js手册。这篇手册的目的在于覆盖p2.js API文档中没有提及的知识点，点击进入API文档地址。
+It's assumed that you are familiar with basic physics concepts, such as mass, force, torque, and impulses. If not, consult Google and/or Wikipedia. p2.js is written in JavaScript, and hence you are also expected to be experienced in JavaScript programming.
+使用p2框架前，你必须懂得基础的物理学概念，比如质量、力、扭力和推力。否则，你只能先上谷歌和维基百科了。由于p2.js是基于javascript语言编写的，显然你还得有js的编程能力。
+If you have questions or feedback, please create a new issue.
+如果你有问题反馈的话，请发帖。
+
+# Core concepts核心概念
+Shape A geometrical shape, such as a sphere or a box.
+**Shape（形状）**,一个几何形状，可以是矩形、圆形等等。
+
+Rigid body A piece of matter that is assumed indefinitely stiff. Any two points in a rigid body are assumed to always be at a constant distance from each other. We may refer to a rigid body by just saying "body". A rigid body has got a shape and a number of physical properties such as mass and inertia.
+**Body（刚体**），它是一块无限坚硬的物体。因此，在这块物体上任何两点之间的距离都被认为是固定的。Body（刚体）有自己的参数用来规定位置、质量和速度等，刚体的形状是由Shape创建的形状确定的。
+
+Constraint A constraint is a physical connection that removes degrees of freedom from bodies. In 3D a body has 6 degrees of freedom (three translation coordinates and three rotation coordinates). In 2D, there are 3 (two translational and one rotational). If we take a 3D door and put it on a door hinge we have constrained the door body to the wall. At this point the body can only rotate about the door hinge, so the constraint has removed 5 degrees of freedom.
+**Constraint（约束）**，constraint 是一个物理连接件，用来控制刚体的自由度。在3d世界，物体有6个自由度（3个平移坐标和3个旋转坐标）。在2d世界，物体只有3个自由度（2个平移坐标和1个旋转坐标）。众所周知，人类世界是3d的，因此我们家里的门本来应该是有6个自由度的，但是由于门的一侧被门铰链固定在墙上，它失去了另外5个自由度，只能照着门铰链这个轴旋转了。门铰链就相当于一个constraint（约束）。
+
+Contact constraint A special constraint designed to prevent penetration of rigid bodies and to simulate friction and restitution. You do not create contact constraints; they are created automatically.
+**Contact constraint（接触约束）**，这是一个特别的约束，作用在于防止刚体之间的渗透重叠，并且它可以模拟摩擦和弹性。你无须创建这个约束，系统会自动创建它的。
+
+World A physics world is a collection of bodies and constraints that interact together.
+**World（世界），**这就是一个模拟的物理世界，所有的刚体和约束创建后都要放进来。
+Solver The physics world has a solver that is used to resolve constraints.
+**Solver（求解器）**，物理世界有一个solver（求解器）专门用于处理约束情况。
+Units A unit is a way of measuring quantities such as length and time. In p2.js, we use meters-kilogram-second (MKS) units, and radians are used for angles. Do not use pixels for units.
+**Units（单位）**，就是用来测量长度、时间等等数量的单位啦。在p2.js中，我们用 meters-kilogram-second (MKS) 为单位，用弧度作为角度单位。不要用像素做单位哦。
+
+# Hello p2.js!
+Let's create a simple physics world, with a dynamic circle on a static plane. We begin with creating the world.
+接下来我们开始建一个简单的物理世界，只用一个动态的圆形和一个静态的平面就好了。搞起来：
+
+`var world = new p2.World({`
+    `gravity:[0,-9.82]`
+`});`
+
+This creates a World instance and sets gravity to 9.82 along the negative Y axis.
+这就是一个简单的世界实例了，并且我们把这个世界的重力设置为了9.82，也就是在y轴的负半轴方向。
+
+Now, let's create a circle body.
+现在，我们就来创建一个圆形刚体吧。
+
+`var circleBody = new p2.Body({`
+    `mass:5,`
+    `position:[0,10]`
+`});`
+
+This will create an empty, 5-kilogram body at position x=0, y=10. To make it into a circle, we need to add a Shape to it.
+这样，我们就在 x=0, y=10 的位置上创建了一个5kg的刚体了，不过它暂时还没有形状，因此我们得给它添加一个形状。
+
+`var circleShape = new p2.Circle({ radius: 1 });`
+`circleBody.addShape(circleShape);`
+
+Now we have created a body and added a circle shape to it. If you start the simulation now, the circle will start falling and never stop. Let's create a plane that it can rest on.
+至此，我们已经创建了一个圆形的刚体了，如果我们现在就运行程序模拟世界的话，这个圆形刚体将会开始下坠永不停息，并且速度会越来越快，因为我们给它指定了一个9.82的重力加速度，如图真实世界。所以我们还得创建一个平面模拟地面来接住这个圆形刚体。
+
+`var groundShape = new p2.Plane();`
+`var groundBody = new p2.Body({`
+    `mass:0`
+`});`
+`groundBody.addShape(groundShape);`
+
+By setting mass to zero, we tell the physics engine that the body should be static. By default, the position of a body is at the origin, which is fine for our Plane.
+我们通过设置mass为0，来告诉物理引擎这个刚体应该是静止的。这里我们没有设置它的position（位置），因此默认它会从坐标原点开始生产这个平面。
+
+Before we can start our simulation, we must add our bodies to the world.
+在我们开始运行这个world之前，必须先把制作好的圆形刚体添加到world中。
+
+`world.addBody(circleBody);`
+`world.addBody(groundBody);`
+
+Now we are ready to integrate the world.
+现在，我们可以开始整合这个世界了
+
+`var timeStep = 1/60;`
+`setInterval(function(){`
+    `world.step(timeStep);`
+    `console.log("Circle x position: " + circleBody.position[0]);`
+    `console.log("Circle y position: " + circleBody.position[1]);`
+    `console.log("Circle angle: " + circleBody.angle);`
+`}, 1000 * timeStep);`
+
+You will get the position and angle of the circle body printed to the console (no graphical output this time). The result might look something like this:
+通过上面的代码你可以在控制台看到刚体的位置和角度，就像下面这样：
+
+Circle x position: 0
+Circle y position: 10
+Circle angle: 0
+Circle x position: 0
+Circle y position: 9
+Circle angle: 0
+...
+Circle x position: 0
+Circle y position: 0.5
+Circle angle: 0
+
+
+# Math
+p2.js uses an own, stripped version of the glMatrix math library. The p2 vector methods are documented here. The glMatrix math functions are exposed through the library, so you can use them like this:
+在定义矩阵和向量方面，p2.js 使用一个特有的轻量级的的数学库glMatrix。p2的向量方法记载于此。glMatrix库的数学函数都公开在这个库里面，所以你可以这样使用它们：
+
+`var force = p2.vec2.fromValues(1,0);`
+`p2.vec2.add(body.force, body.force, force); // body.force += force`
+
+# Collision（碰撞）
+TODO
+
+# Dynamics（力学）
+TODO
+
+# Shapes（形状）
+The available shapes are Box, Capsule, Circle, Convex, Heightfield, Line, Particle and Plane.
+
+## Filtering shape collisions
+
+You can use bit masks to enable or disable collisions between individual groups of shapes. For a full explanation, see this tutorial.
+
+`// Setup bits for each available group`
+`var PLAYER = Math.pow(2,0),`
+    `ENEMY =  Math.pow(2,1),`
+    `GROUND = Math.pow(2,2)`
+
+`// Put shapes into their groups`
+`player1Shape.collisionGroup = PLAYER;`
+`player2Shape.collisionGroup = PLAYER;`
+`enemyShape  .collisionGroup = ENEMY;`
+`groundShape .collisionGroup = GROUND;`
+
+`// Assign groups that each shape collide with.`
+`// Note that the players can collide with ground and enemies, but not with other players.`
+`player1Shape.collisionMask = ENEMY | GROUND;`
+`player2Shape.collisionMask = ENEMY | GROUND;`
+`enemyShape  .collisionMask = PLAYER | GROUND;`
+`groundShape .collisionMask = PLAYER | ENEMY;`
+
+This is how the collision filter check is done between two shapes:
+
+`if(shapeA.collisionGroup & shapeB.collisionMask)!=0 && (shapeB.collisionGroup & shapeA.collisionMask)!=0){`
+    `// The shapes can collide`
+`}`
+In JavaScript, you can use 32 valid groups (Math.pow(2,0) up to Math.pow(2,31)). However, group Math.pow(2,0) won't collide with any other shape group, and group Math.pow(2,31) will collide with all other groups.
+
+# Bodies（刚体）
+
+## Body types
+
+The body can be one of three types, Body.STATIC, Body.KINEMATIC, and Body.DYNAMIC.
+
+Dynamic bodies interact with all other bodies and can move.
+Static bodies do not move, but interact with dynamic bodies.
+Kinematic bodies can be controlled via velocity, but they behave like static bodies otherwise.
+`// By setting the mass of a body to a nonzero number, the body`
+`// will become dynamic and will move and interact with other bodies.`
+`var dynamicBody = new Body({`
+    `mass : 1`
+`});`
+`console.log(dynamicBody.type == Body.DYNAMIC); // true`
+
+`// Bodies are static if mass is not specified or zero. Static bodies will never move.`
+`var staticBody = new Body();`
+`console.log(staticBody.type == Body.STATIC); // true`
+
+`// Kinematic bodies will only move if you change their velocity.`
+`var kinematicBody = new Body({`
+    `type: Body.KINEMATIC`
+`});`
+
+## Mass properties
+
+The body has mass and inertia. You can set the body mass when you create the body, or change it dynamically during simulation.
+
+`var body = new p2.Body({`
+  `mass: 3`
+`});`
+`// Dynamically`
+`body.mass = 1;`
+`body.updateMassProperties();`
+
+# Constraints（约束）
+TODO
+
+# Equations（均势）
+TODO
+
+# Events（事件）
+postStep
+
+The postStep event is probably where you want to apply forces on your bodies, since the forces are set to zero after each step.
+
+`world.on("postStep", function(){`
+    `body.force[0] -= 10 * body.position[0];`
+`});`
+
+## Events fired during step
+
+Some events are fired during the execution of world.step(). This is great, because it allows you to modify the behavior of the step. But you have to be careful: if you for example remove a body during a step then the world will most likely break apart. Therefore: read the documentation for the events you use, and be careful!
+
+Don't do this:
+
+`world.on("beginContact",function(evt){`
+    `world.removeBody(evt.bodyA); // BAD!`
+`});`
+
+Instead, you can save the removal until after the step:
+
+`var removeBody;`
+`world.on("beginContact",function(evt){`
+    `removeBody = evt.bodyA;`
+`});`
+`// Simulation loop`
+`setInterval(function(){`
+    `world.step(timeStep);`
+    `if(removeBody){`
+        `world.removeBody(removeBody); // GOOD!`
+        `removeBody = null;`
+    `}`
+`},1/60*1000);`
+
+# Materials（材质）
+Materials are set per shape. Let's create two circles, one made of ice and one made of steel.
+
+`var iceMaterial = new p2.Material();`
+`var steelMaterial = new p2.Material();`
+
+`var iceCircleShape = new p2.Circle({ radius: 0.5 });`
+`var steelCircleShape = new p2.Circle({ radius: 0.5 });`
+
+`iceCircleShape.material = iceMaterial;`
+`steelCircleShape.material = steelMaterial;`
+
+When two materials meet, phenomena like friction and restitution occur. You can look up friction values for different material pairs on wikipedia. In our case with ice and steel, we can see that the friction value is 0.03.
+
+To define the friction and restitution for a material pair in p2.js, you must create a ContactMaterial.
+
+`var iceSteelContactMaterial = new p2.ContactMaterial(iceMaterial, steelMaterial, {`
+    `friction : 0.03`
+`});`
+`world.addContactMaterial(iceSteelContactMaterial);`
+
+The ContactMaterial holds many other properties such as restitution and surface velocity.
+
+If there is a contact between to shapes that don't have a ContactMaterial, then a default contact material is used. This contact material can be reached via world.defaultContactMaterial.
+
+# World（世界）
+
+## Gravity
+
+Gravity is global in the World, and it will be applied to all bodies each time step. You can set and get the current gravity vector from world.gravity.
+
+`world.gravity[0] = 0;     // x`
+`world.gravity[1] = -9.82; // y`
+`// or:`
+`p2.vec2.set(world.gravity,0,-9.82);`
+
+There are times when you don't want to apply gravity to all bodies. In this case you must turn off global gravity and start applying gravity force yourself.
+
+`// Turn off global gravity`
+`world.applyGravity=false;`
+
+`// Keep track of which bodies you want to apply gravity on:`
+`var gravityBodies=[body1,body2,body3];`
+
+`// And just before running world.step(), do this:`
+`var gravity = p2.vec2.fromValues(0,-9.82),`
+    `gravityForce = p2.vec2.create();`
+`for(var i=0; i<gravityBodies.length; i++){`
+    `var b =  gravityBodies[i];`
+    `p2.vec2.scale(gravityForce,gravity,b.mass); // F_gravity = m*g`
+    `p2.vec2.add(b.force,b.force,gravityForce);  // F_body += F_gravity`
+`}`
+
+## Stepping the world
+
+When you simply want to move the simulation forward in time, you run world.step(fixedTimeStep), where fixedTimeStep is the "resolution" of your physics simulation.
+
+`// Framerate dependent - Fail!`
+`var fixedTimeStep = 1 / 60;`
+`requestAnimationFrame(function animloop(timeMilliseconds){`
+    `requestAnimationFrame(animloop);`
+    `world.step(fixedTimeStep);`
+`});`
+
+If you try using this method in your rendering loop, you'll soon notice that the speed of objects will depend on the frame rate in which you are running your simulation. On mobile devices, the framerate is often capped to 30Hz instead of 60Hz that you get on desktop. Therefore, objects will move slower on mobile than on desktop. Luckily, p2.js has you covered!
+
+The full signature of World.prototype.step is:
+
+`world.step(`
+   `fixedTimeStep,`
+   `timeSinceLastCall,`
+   `maxSubSteps`
+`);`
+
+If you pass all three parameters, p2.js will make sure that your simulation runs at the same pace at every frame rate.
+
+`// Frame rate independent! Success!`
+`var fixedTimeStep = 1 / 60, maxSubSteps = 10, lastTimeMilliseconds;`
+`requestAnimationFrame(function animloop(timeMilliseconds){`
+    `requestAnimationFrame(animloop);`
+    `var timeSinceLastCall = 0;`
+    `if(timeMilliseconds !== undefined && lastTimeMilliseconds !== undefined){`
+        `timeSinceLastCall = (timeMilliseconds - lastTimeMilliseconds) / 1000;`
+    `}`
+    `world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);`
+    `lastTimeMilliseconds = timeMilliseconds;`
+`}`
+
+But how does this work?
+
+You've already used the first parameter. Each time p2.js moves the time forward, it will progress its internal physics clock by this value. If you only pass this parameter, p2.js will take a single fixed step forward in time and use this time step.
+
+The second parameter, timeSinceLastCall, is simply the delta time since you last called the method. p2.js has an internal "wall clock" that it will accumulate this value onto.
+
+When you call the method with three arguments, p2.js will do fixed steps until the "physics clock" is in sync with the "wall clock". This is the trick to get framerate independence. The last parameter should be self-explanatory: it's the maximum number of fixed steps to use for each step() call.
+
+It's important that timeSinceLastCall is always less than maxSubSteps * fixedTimeStep, otherwise you are losing time.
+
+Note that the time values are measured in seconds, and not milliseconds. A common and easy mistake is to just pass it the value passed by requestAnimationFrame, Date.now() or performance.now(). This mistake can give strange results such as: No framerate dependence no matter what you do. Objects not moving at all until you apply a huge force and then they give huge acceleration. Simply divide the time by 1000 before passing to step().
+
+## fixedTimeStep size
+
+By decreasing the size of fixedTimeStep, you are increasing the "resolution" of the simulation. If you are finding that your objects are moving very fast and escaping from your walls instead of colliding with them, then one way to help fix this problem is by decreasing fixedTimeStep. If you do this, then you will need to increase maxSubSteps to ensure that timeSinceLastCall < maxSubSteps * fixedTimeStep.
+
+## Interpolation（传值）
+
+Another thing that p2.js does is interpolation of movement. If you pass all three parameters to world.step(), then you'll get an interpolated position for each Body via body.interpolatedPosition and body.interpolatedAngle. The movement will look a lot smoother if you use these values for rendering instead of .position and .angle.
+
+Example
+
+`var maxSubSteps = 10;`
+`var fixedTimeStep = 1 / 60;`
+`var lastTimeSeconds;`
+`function animate(t){`
+    `requestAnimationFrame(animate);`
+    `var timeSeconds = t / 1000;`
+    `lastTimeSeconds = lastTimeSeconds || timeSeconds;`
+    `var timeSinceLastCall = timeSeconds - lastTimeSeconds;`
+    `world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);`
+    `renderBody(body.interpolatedPosition, body.interpolatedAngle);`
+`}`
+`requestAnimationFrame(animate);`
+
+# Solvers(求解器)
+A solver is an algorithm for solving a linear systems of equations. In p2.js, it resolves constraints, contacts, and friction.
+
+## GSSolver（高斯求解器）
+
+There are currently two solvers in p2.js. The most stable one is the GSSolver. This solver is iterative, which means that it converges to a solution in a number of iterations. In general, more iterations means better solution.
+
+`world.solver = new GSSolver();`
+`world.solver.iterations =  5; // Fast, but contacts might look squishy...`
+`world.solver.iterations = 50; // Slow, but contacts look good!`
+
+## Island solving（岛屿求解）
+
+Instead of solving the whole system at once, one can split it into independent parts (called "islands") and solve them independently.
+
+This has most benefit if the islands can be solved in parallel, but it still has advantages when solving serially in a single thread, especially when the solver tolerance is larger than zero. The solver can then bail out very early for some islands of the simulation while other islands gets more iterations.
+
+`var world = new p2.World({`
+    `islandSplit: true`
+`});`
+`world.solver.tolerance = 0.01;`
+
+## Solver parameters（求解器参数）
+
+The solver parameters are set on the Equation objects. You provide constraint stiffness and relaxation, like so:
+
+`equation.stiffness = 1e8;`
+`equation.relaxation = 4;`
+`equation.updateSpookParams(timeStep);`
+
+You can think of stiffness as the stiffness of a spring, which gives a force F=-k*x where x is the displacement of the spring. Relaxation is corresponds to the number of time steps you need to take to stabilize the constraint (larger value leads to a softer contact).
+
+The mostly central equation types are ContactEquation and FrictionEquation. These equations are automatically created as contacts appear in your scene. To change the stiffness and relaxation of these, use the following ContactMaterial properties.
+
+`contactMaterial.stiffness = 1e8;`
+`contactMaterial.relaxation = 3;`
+`contactMaterial.frictionStiffness = 1e8;`
+`contactMaterial.frictionRelaxation = 3;`
+
+You can also set stiffness and relaxation on Constraint equations. Just loop over all its equations one by one.
+
+# The Demo framework（demo的代码框架）
+
+To make it simple to debug and test the features of p2.js, a custom rendering library was made. This library is completely separated from p2.js, so you can replace it with your own renderer.
+
+The demo framework has an interactive menu to the right. Use it to
+
+Interact with objects via the mouse (pick and pull)
+Create new objects on the fly
+Pause and play simulation
+Manually stepping through the simulation
+Control simulation parameters such as step size, max sub steps, etc.
+Change gravity
+Tweak global solver parameters (iterations, stiffness, relaxation, tolerance)
+
+# Limitations（限制）
+TODO
+
+# References（说明）
+p2.js is based on the literature from the course Visual Interactive Simulation at Umeå University. Dive into the course readings and lab information if you want to know more about how the physics engine works!
+Status API Training Shop Blog About Pricing
+© 2015 GitHub, Inc. Terms P
