@@ -1,4 +1,5 @@
-Contents# 内容导航
+Contents
+# 内容导航
 
 Core concepts核心概念
 Hello p2.js
@@ -17,34 +18,51 @@ The Demo framework  demo的代码框架
 References 说明
 
 Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see releases).
+
 欢迎使用p2.js手册。这篇手册的目的在于覆盖p2.js API文档中没有提及的知识点，点击进入API文档地址。
+
 It's assumed that you are familiar with basic physics concepts, such as mass, force, torque, and impulses. If not, consult Google and/or Wikipedia. p2.js is written in JavaScript, and hence you are also expected to be experienced in JavaScript programming.
+
 使用p2框架前，你必须懂得基础的物理学概念，比如质量、力、扭力和推力。否则，你只能先上谷歌和维基百科了。由于p2.js是基于javascript语言编写的，显然你还得有js的编程能力。
+
 If you have questions or feedback, please create a new issue.
+
 如果你有问题反馈的话，请发帖。
 
 # Core concepts核心概念
+
 Shape A geometrical shape, such as a sphere or a box.
+
 **Shape（形状）**,一个几何形状，可以是矩形、圆形等等。
 
 Rigid body A piece of matter that is assumed indefinitely stiff. Any two points in a rigid body are assumed to always be at a constant distance from each other. We may refer to a rigid body by just saying "body". A rigid body has got a shape and a number of physical properties such as mass and inertia.
+
 **Body（刚体**），它是一块无限坚硬的物体。因此，在这块物体上任何两点之间的距离都被认为是固定的。Body（刚体）有自己的参数用来规定位置、质量和速度等，刚体的形状是由Shape创建的形状确定的。
 
 Constraint A constraint is a physical connection that removes degrees of freedom from bodies. In 3D a body has 6 degrees of freedom (three translation coordinates and three rotation coordinates). In 2D, there are 3 (two translational and one rotational). If we take a 3D door and put it on a door hinge we have constrained the door body to the wall. At this point the body can only rotate about the door hinge, so the constraint has removed 5 degrees of freedom.
+
 **Constraint（约束）**，constraint 是一个物理连接件，用来控制刚体的自由度。在3d世界，物体有6个自由度（3个平移坐标和3个旋转坐标）。在2d世界，物体只有3个自由度（2个平移坐标和1个旋转坐标）。众所周知，人类世界是3d的，因此我们家里的门本来应该是有6个自由度的，但是由于门的一侧被门铰链固定在墙上，它失去了另外5个自由度，只能照着门铰链这个轴旋转了。门铰链就相当于一个constraint（约束）。
 
 Contact constraint A special constraint designed to prevent penetration of rigid bodies and to simulate friction and restitution. You do not create contact constraints; they are created automatically.
+
 **Contact constraint（接触约束）**，这是一个特别的约束，作用在于防止刚体之间的渗透重叠，并且它可以模拟摩擦和弹性。你无须创建这个约束，系统会自动创建它的。
 
 World A physics world is a collection of bodies and constraints that interact together.
+
 **World（世界），**这就是一个模拟的物理世界，所有的刚体和约束创建后都要放进来。
+
 Solver The physics world has a solver that is used to resolve constraints.
+
 **Solver（求解器）**，物理世界有一个solver（求解器）专门用于处理约束情况。
+
 Units A unit is a way of measuring quantities such as length and time. In p2.js, we use meters-kilogram-second (MKS) units, and radians are used for angles. Do not use pixels for units.
+
 **Units（单位）**，就是用来测量长度、时间等等数量的单位啦。在p2.js中，我们用 meters-kilogram-second (MKS) 为单位，用弧度作为角度单位。不要用像素做单位哦。
 
 # Hello p2.js!
+
 Let's create a simple physics world, with a dynamic circle on a static plane. We begin with creating the world.
+
 接下来我们开始建一个简单的物理世界，只用一个动态的圆形和一个静态的平面就好了。搞起来：
 
 `var world = new p2.World({`
@@ -52,9 +70,11 @@ Let's create a simple physics world, with a dynamic circle on a static plane. We
 `});`
 
 This creates a World instance and sets gravity to 9.82 along the negative Y axis.
+
 这就是一个简单的世界实例了，并且我们把这个世界的重力设置为了9.82，也就是在y轴的负半轴方向。
 
 Now, let's create a circle body.
+
 现在，我们就来创建一个圆形刚体吧。
 
 `var circleBody = new p2.Body({`
@@ -63,12 +83,14 @@ Now, let's create a circle body.
 `});`
 
 This will create an empty, 5-kilogram body at position x=0, y=10. To make it into a circle, we need to add a Shape to it.
+
 这样，我们就在 x=0, y=10 的位置上创建了一个5kg的刚体了，不过它暂时还没有形状，因此我们得给它添加一个形状。
 
 `var circleShape = new p2.Circle({ radius: 1 });`
 `circleBody.addShape(circleShape);`
 
 Now we have created a body and added a circle shape to it. If you start the simulation now, the circle will start falling and never stop. Let's create a plane that it can rest on.
+
 至此，我们已经创建了一个圆形的刚体了，如果我们现在就运行程序模拟世界的话，这个圆形刚体将会开始下坠永不停息，并且速度会越来越快，因为我们给它指定了一个9.82的重力加速度，如图真实世界。所以我们还得创建一个平面模拟地面来接住这个圆形刚体。
 
 `var groundShape = new p2.Plane();`
@@ -78,15 +100,18 @@ Now we have created a body and added a circle shape to it. If you start the simu
 `groundBody.addShape(groundShape);`
 
 By setting mass to zero, we tell the physics engine that the body should be static. By default, the position of a body is at the origin, which is fine for our Plane.
+
 我们通过设置mass为0，来告诉物理引擎这个刚体应该是静止的。这里我们没有设置它的position（位置），因此默认它会从坐标原点开始生产这个平面。
 
 Before we can start our simulation, we must add our bodies to the world.
+
 在我们开始运行这个world之前，必须先把制作好的圆形刚体添加到world中。
 
 `world.addBody(circleBody);`
 `world.addBody(groundBody);`
 
 Now we are ready to integrate the world.
+
 现在，我们可以开始整合这个世界了
 
 `var timeStep = 1/60;`
@@ -98,6 +123,7 @@ Now we are ready to integrate the world.
 `}, 1000 * timeStep);`
 
 You will get the position and angle of the circle body printed to the console (no graphical output this time). The result might look something like this:
+
 通过上面的代码你可以在控制台看到刚体的位置和角度，就像下面这样：
 
 Circle x position: 0
@@ -113,7 +139,9 @@ Circle angle: 0
 
 
 # Math
+
 p2.js uses an own, stripped version of the glMatrix math library. The p2 vector methods are documented here. The glMatrix math functions are exposed through the library, so you can use them like this:
+
 在定义矩阵和向量方面，p2.js 使用一个特有的轻量级的的数学库glMatrix。p2的向量方法记载于此。glMatrix库的数学函数都公开在这个库里面，所以你可以这样使用它们：
 
 `var force = p2.vec2.fromValues(1,0);`
