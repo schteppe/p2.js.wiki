@@ -2,20 +2,35 @@ Contents
 # 内容导航
 
 Core concepts核心概念
+
 Hello p2.js
+
 Math
+
 Collision碰撞
+
 Dynamics动力
+
 Shapes形状
+
 Bodies刚体
+
 Constraints约束
+
 Equations均势
+
 Events事件
+
 Materials材质
+
 World世界
+
 Solvers求解器
+
 The Demo framework  demo的代码框架
+
 References 说明
+
 
 Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see releases).
 
