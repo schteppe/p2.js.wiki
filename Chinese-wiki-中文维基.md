@@ -20,7 +20,7 @@ Equations均势
 
 Events事件
 
-Materials材质
+Materials材料
 
 World世界
 
@@ -33,7 +33,8 @@ References 说明
 ***
 
 
-Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see releases).
+Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see releases).  
+
 
 欢迎使用p2.js手册。这篇手册的目的在于覆盖p2.js API文档中没有提及的知识点，点击进入API文档地址。
 
@@ -81,9 +82,9 @@ Let's create a simple physics world, with a dynamic circle on a static plane. We
 
 接下来我们开始建一个简单的物理世界，只用一个动态的圆形和一个静态的平面就好了。搞起来：
 
-`var world = new p2.World({`
-    `gravity:[0,-9.82]`
-`});`
+    var world = new p2.World({
+       gravity:[0,-9.82]
+     });
 
 This creates a World instance and sets gravity to 9.82 along the negative Y axis.
 
@@ -93,27 +94,27 @@ Now, let's create a circle body.
 
 现在，我们就来创建一个圆形刚体吧。
 
- var circleBody = new p2.Body({
-     mass:5,
-     position:[0,10]`
- });
+    var circleBody = new p2.Body({
+         mass:5,
+         position:[0,10]
+     });
 
 This will create an empty, 5-kilogram body at position x=0, y=10. To make it into a circle, we need to add a Shape to it.
 
 这样，我们就在 x=0, y=10 的位置上创建了一个5kg的刚体了，不过它暂时还没有形状，因此我们得给它添加一个形状。
 
-`var circleShape = new p2.Circle({ radius: 1 });`
-`circleBody.addShape(circleShape);`
+    var circleShape = new p2.Circle({ radius: 1 });
+    circleBody.addShape(circleShape);
 
 Now we have created a body and added a circle shape to it. If you start the simulation now, the circle will start falling and never stop. Let's create a plane that it can rest on.
 
 至此，我们已经创建了一个圆形的刚体了，如果我们现在就运行程序模拟世界的话，这个圆形刚体将会开始下坠永不停息，并且速度会越来越快，因为我们给它指定了一个9.82的重力加速度，如图真实世界。所以我们还得创建一个平面模拟地面来接住这个圆形刚体。
 
-`var groundShape = new p2.Plane();`
-`var groundBody = new p2.Body({`
-    `mass:0`
-`});`
-`groundBody.addShape(groundShape);`
+    var groundShape = new p2.Plane();
+    var groundBody = new p2.Body({
+    mass:0
+    });
+    groundBody.addShape(groundShape);
 
 By setting mass to zero, we tell the physics engine that the body should be static. By default, the position of a body is at the origin, which is fine for our Plane.
 
@@ -123,35 +124,35 @@ Before we can start our simulation, we must add our bodies to the world.
 
 在我们开始运行这个world之前，必须先把制作好的圆形刚体添加到world中。
 
-`world.addBody(circleBody);`
-`world.addBody(groundBody);`
+    world.addBody(circleBody);
+    world.addBody(groundBody);
 
 Now we are ready to integrate the world.
 
 现在，我们可以开始整合这个世界了
 
-`var timeStep = 1/60;`
-`setInterval(function(){`
-    `world.step(timeStep);`
-    `console.log("Circle x position: " + circleBody.position[0]);`
-    `console.log("Circle y position: " + circleBody.position[1]);`
-    `console.log("Circle angle: " + circleBody.angle);`
-`}, 1000 * timeStep);`
+    var timeStep = 1/60;
+    setInterval(function(){
+    world.step(timeStep);
+    console.log("Circle x position: " + circleBody.position[0]);
+    console.log("Circle y position: " + circleBody.position[1]);
+    console.log("Circle angle: " + circleBody.angle);
+    }, 1000 * timeStep);
 
 You will get the position and angle of the circle body printed to the console (no graphical output this time). The result might look something like this:
 
 通过上面的代码你可以在控制台看到刚体的位置和角度，就像下面这样：
 
-Circle x position: 0
-Circle y position: 10
-Circle angle: 0
-Circle x position: 0
-Circle y position: 9
-Circle angle: 0
-...
-Circle x position: 0
-Circle y position: 0.5
-Circle angle: 0
+    Circle x position: 0
+    Circle y position: 10
+    Circle angle: 0
+    Circle x position: 0
+    Circle y position: 9
+    Circle angle: 0
+    ...
+    Circle x position: 0
+    Circle y position: 0.5
+    Circle angle: 0
 
 
 # Math
@@ -160,8 +161,8 @@ p2.js uses an own, stripped version of the glMatrix math library. The p2 vector 
 
 在定义矩阵和向量方面，p2.js 使用一个特有的轻量级的的数学库glMatrix。p2的向量方法记载于此。glMatrix库的数学函数都公开在这个库里面，所以你可以这样使用它们：
 
-`var force = p2.vec2.fromValues(1,0);`
-`p2.vec2.add(body.force, body.force, force); // body.force += force`
+    var force = p2.vec2.fromValues(1,0);
+    p2.vec2.add(body.force, body.force, force); // body.force += force
 
 # Collision（碰撞）
 TODO
@@ -172,70 +173,90 @@ TODO
 # Shapes（形状）
 The available shapes are Box, Capsule, Circle, Convex, Heightfield, Line, Particle and Plane.
 
-## Filtering shape collisions
+在p2中，我们可以创建矩形Box，胶囊形状Capsule，圆形Circle，凸形状Convex，起伏平面Heightfield，线形Line,粒子Particle 和 平面Plane。
+
+## Filtering shape collisions（过滤碰撞形状）
 
 You can use bit masks to enable or disable collisions between individual groups of shapes. For a full explanation, see this tutorial.
 
-`// Setup bits for each available group`
-`var PLAYER = Math.pow(2,0),`
-    `ENEMY =  Math.pow(2,1),`
-    `GROUND = Math.pow(2,2)`
+用**位掩饰bit masks**遮罩你就可以开启或者是禁止各组形状间的碰撞，当然我们得先给形状分组（groups）。更多相关知识，请看这个教程。
 
-`// Put shapes into their groups`
-`player1Shape.collisionGroup = PLAYER;`
-`player2Shape.collisionGroup = PLAYER;`
-`enemyShape  .collisionGroup = ENEMY;`
-`groundShape .collisionGroup = GROUND;`
+    // Setup bits for each available group
+    var PLAYER = Math.pow(2,0),
+        ENEMY =  Math.pow(2,1),
+        GROUND = Math.pow(2,2)
 
-`// Assign groups that each shape collide with.`
-`// Note that the players can collide with ground and enemies, but not with other players.`
-`player1Shape.collisionMask = ENEMY | GROUND;`
-`player2Shape.collisionMask = ENEMY | GROUND;`
-`enemyShape  .collisionMask = PLAYER | GROUND;`
-`groundShape .collisionMask = PLAYER | ENEMY;`
+    // Put shapes into their groups
+    player1Shape.collisionGroup = PLAYER;
+    player2Shape.collisionGroup = PLAYER;
+    enemyShape  .collisionGroup = ENEMY;
+    groundShape .collisionGroup = GROUND;
+
+    // Assign groups that each shape collide with.
+    // Note that the players can collide with ground and enemies, but not with other players.
+    player1Shape.collisionMask = ENEMY | GROUND;
+    player2Shape.collisionMask = ENEMY | GROUND;
+    enemyShape  .collisionMask = PLAYER | GROUND;
+    groundShape .collisionMask = PLAYER | ENEMY;
 
 This is how the collision filter check is done between two shapes:
 
-`if(shapeA.collisionGroup & shapeB.collisionMask)!=0 && (shapeB.collisionGroup & shapeA.collisionMask)!=0){`
-    `// The shapes can collide`
-`}`
+下面的代码演示了两个形状间的碰撞过滤检测：
+
+    if(shapeA.collisionGroup & shapeB.collisionMask)!=0 && (shapeB.collisionGroup & shapeA.collisionMask)!=0){
+        // The shapes can collide
+    }
+
 In JavaScript, you can use 32 valid groups (Math.pow(2,0) up to Math.pow(2,31)). However, group Math.pow(2,0) won't collide with any other shape group, and group Math.pow(2,31) will collide with all other groups.
+
+在javascript中，你可以使用32个有效的组（Math.pow(2,0) 到 Math.pow(2,31)）。然而，当组group的类型设置为Math.pow(2,0)时，该组中的形状是不能与其他组碰撞的，当组group的类型设置为Math.pow(2,31)，该组中的形状可以与其他任何组中的形状碰撞。
+
 
 # Bodies（刚体）
 
-## Body types
+## Body types（刚体类型）
 
 The body can be one of three types, Body.STATIC, Body.KINEMATIC, and Body.DYNAMIC.
+刚体有三种类型，Body.STATIC, Body.KINEMATIC, and Body.DYNAMIC.
 
 Dynamic bodies interact with all other bodies and can move.
+Dynamic类型刚体可以与任何类型的刚体交互，可以移动。
+
 Static bodies do not move, but interact with dynamic bodies.
+Static类型刚体不可以移动，但是可以与 dynamic类型刚体交互。
+
 Kinematic bodies can be controlled via velocity, but they behave like static bodies otherwise.
-`// By setting the mass of a body to a nonzero number, the body`
-`// will become dynamic and will move and interact with other bodies.`
-`var dynamicBody = new Body({`
-    `mass : 1`
-`});`
-`console.log(dynamicBody.type == Body.DYNAMIC); // true`
+Kinematic类型刚体通过设置速度来控制，其他方面则和Static刚体相同。
 
-`// Bodies are static if mass is not specified or zero. Static bodies will never move.`
-`var staticBody = new Body();`
-`console.log(staticBody.type == Body.STATIC); // true`
 
-`// Kinematic bodies will only move if you change their velocity.`
-`var kinematicBody = new Body({`
-    `type: Body.KINEMATIC`
-`});`
+    // By setting the mass of a body to a nonzero number, the body
+    // will become dynamic and will move and interact with other bodies.
+       var dynamicBody = new Body({
+          mass : 1
+       });
+       console.log(dynamicBody.type == Body.DYNAMIC); // true
 
-## Mass properties
+    // Bodies are static if mass is not specified or zero. Static bodies will never move.
+    var staticBody = new Body();
+    console.log(staticBody.type == Body.STATIC); // true
+
+    // Kinematic bodies will only move if you change their velocity.
+    var kinematicBody = new Body({
+        type: Body.KINEMATIC
+    });
+
+## Mass properties（质量属性）
 
 The body has mass and inertia. You can set the body mass when you create the body, or change it dynamically during simulation.
+刚体有质量和惯性。在创建刚体时你可以设置它的质量，或者在模拟物理世界时动态的设置质量值。
 
-`var body = new p2.Body({`
-  `mass: 3`
-`});`
-`// Dynamically`
-`body.mass = 1;`
-`body.updateMassProperties();`
+
+    var body = new p2.Body({
+      mass: 3
+    });
+    // Dynamically
+    body.mass = 1;
+    body.updateMassProperties();
 
 # Constraints（约束）
 TODO
@@ -248,9 +269,10 @@ postStep
 
 The postStep event is probably where you want to apply forces on your bodies, since the forces are set to zero after each step.
 
-`world.on("postStep", function(){`
-    `body.force[0] -= 10 * body.position[0];`
-`});`
+
+    world.on("postStep", function(){
+        body.force[0] -= 10 * body.position[0];
+    });
 
 ## Events fired during step
 
@@ -258,49 +280,57 @@ Some events are fired during the execution of world.step(). This is great, becau
 
 Don't do this:
 
-`world.on("beginContact",function(evt){`
-    `world.removeBody(evt.bodyA); // BAD!`
-`});`
+    world.on("beginContact",function(evt){
+        world.removeBody(evt.bodyA); // BAD!
+    });
 
 Instead, you can save the removal until after the step:
 
-`var removeBody;`
-`world.on("beginContact",function(evt){`
-    `removeBody = evt.bodyA;`
-`});`
-`// Simulation loop`
-`setInterval(function(){`
-    `world.step(timeStep);`
-    `if(removeBody){`
-        `world.removeBody(removeBody); // GOOD!`
-        `removeBody = null;`
-    `}`
-`},1/60*1000);`
+    var removeBody;
+    world.on("beginContact",function(evt){
+        removeBody = evt.bodyA;
+    });
+    // Simulation loop
+    setInterval(function(){
+        world.step(timeStep);
+        if(removeBody){
+            world.removeBody(removeBody); // GOOD!
+            removeBody = null;
+        }
+    },1/60*1000);
 
-# Materials（材质）
+# Materials（材料）
 Materials are set per shape. Let's create two circles, one made of ice and one made of steel.
+材料是设置给形状的。下面我们创建两个圆形，一个是冰做的，一个是铁做的。
 
-`var iceMaterial = new p2.Material();`
-`var steelMaterial = new p2.Material();`
+    var iceMaterial = new p2.Material();
+    var steelMaterial = new p2.Material();
 
-`var iceCircleShape = new p2.Circle({ radius: 0.5 });`
-`var steelCircleShape = new p2.Circle({ radius: 0.5 });`
+    var iceCircleShape = new p2.Circle({ radius: 0.5 });
+    var steelCircleShape = new p2.Circle({ radius: 0.5 });
 
-`iceCircleShape.material = iceMaterial;`
-`steelCircleShape.material = steelMaterial;`
+    iceCircleShape.material = iceMaterial;
+    steelCircleShape.material = steelMaterial;
 
 When two materials meet, phenomena like friction and restitution occur. You can look up friction values for different material pairs on wikipedia. In our case with ice and steel, we can see that the friction value is 0.03.
+两块材料接触时，摩擦和弹性就产生了。那我们如何知道冰和铁接触时的摩擦系数是多少呢？简单，维基百科一下就OK了。
 
 To define the friction and restitution for a material pair in p2.js, you must create a ContactMaterial.
 
-`var iceSteelContactMaterial = new p2.ContactMaterial(iceMaterial, steelMaterial, {`
-    `friction : 0.03`
-`});`
-`world.addContactMaterial(iceSteelContactMaterial);`
+为了定义两个物体间的摩擦系数和弹性系数，我们的创建一个ContactMaterial（材料接触）。
+
+    var iceSteelContactMaterial = new p2.ContactMaterial(iceMaterial, steelMaterial, {
+        friction : 0.03
+    });
+    world.addContactMaterial(iceSteelContactMaterial);
 
 The ContactMaterial holds many other properties such as restitution and surface velocity.
 
+ContactMaterial还可以规定材料间接触时的其他属性，比如弹性、表面速度。
+
 If there is a contact between to shapes that don't have a ContactMaterial, then a default contact material is used. This contact material can be reached via world.defaultContactMaterial.
+
+如果两块材料间的接触情况ContactMaterial没有被设置，则使用默认的ContactMaterial
 
 # World（世界）
 
@@ -308,97 +338,130 @@ If there is a contact between to shapes that don't have a ContactMaterial, then 
 
 Gravity is global in the World, and it will be applied to all bodies each time step. You can set and get the current gravity vector from world.gravity.
 
-`world.gravity[0] = 0;     // x`
-`world.gravity[1] = -9.82; // y`
-`// or:`
-`p2.vec2.set(world.gravity,0,-9.82);`
+Gravity（重力）是全局的，它会被运用在所有刚体上，每一步都会。通过world.gravity，你可以设置和获得当前的重力向量。
+
+    world.gravity[0] = 0;     // x
+    world.gravity[1] = -9.82; // y
+    // or:
+    p2.vec2.set(world.gravity,0,-9.82);
 
 There are times when you don't want to apply gravity to all bodies. In this case you must turn off global gravity and start applying gravity force yourself.
 
-`// Turn off global gravity`
-`world.applyGravity=false;`
+有时我们不想给所有的刚体运用重力，这时我们应该turn off掉全局重力了，然后我们自己来给刚体施力。
 
-`// Keep track of which bodies you want to apply gravity on:`
-`var gravityBodies=[body1,body2,body3];`
+    // Turn off global gravity
+    world.applyGravity=false;
 
-`// And just before running world.step(), do this:`
-`var gravity = p2.vec2.fromValues(0,-9.82),`
-    `gravityForce = p2.vec2.create();`
-`for(var i=0; i<gravityBodies.length; i++){`
-    `var b =  gravityBodies[i];`
-    `p2.vec2.scale(gravityForce,gravity,b.mass); // F_gravity = m*g`
-    `p2.vec2.add(b.force,b.force,gravityForce);  // F_body += F_gravity`
-`}`
+    // Keep track of which bodies you want to apply gravity on:
+    var gravityBodies=[body1,body2,body3];
 
-## Stepping the world
+    // And just before running world.step(), do this:
+    var gravity = p2.vec2.fromValues(0,-9.82),
+        gravityForce = p2.vec2.create();
+    for(var i=0; i<gravityBodies.length; i++){
+        var b =  gravityBodies[i];
+        p2.vec2.scale(gravityForce,gravity,b.mass); // F_gravity = m*g
+        p2.vec2.add(b.force,b.force,gravityForce);  // F_body += F_gravity
+    }
+
+## Stepping the world（步进世界）
 
 When you simply want to move the simulation forward in time, you run world.step(fixedTimeStep), where fixedTimeStep is the "resolution" of your physics simulation.
 
-`// Framerate dependent - Fail!`
-`var fixedTimeStep = 1 / 60;`
-`requestAnimationFrame(function animloop(timeMilliseconds){`
-    `requestAnimationFrame(animloop);`
-    `world.step(fixedTimeStep);`
-`});`
+当你只想按照时间向前模拟world，你可以运行方法world.step(fixedTimeStep)，fixedTimeStep将会决定模拟的世界的“分辨率”。
+
+    // Framerate dependent - Fail!
+    var fixedTimeStep = 1 / 60;
+    requestAnimationFrame(function animloop(timeMilliseconds){
+            requestAnimationFrame(animloop);
+            world.step(fixedTimeStep);
+    });
 
 If you try using this method in your rendering loop, you'll soon notice that the speed of objects will depend on the frame rate in which you are running your simulation. On mobile devices, the framerate is often capped to 30Hz instead of 60Hz that you get on desktop. Therefore, objects will move slower on mobile than on desktop. Luckily, p2.js has you covered!
 
-The full signature of World.prototype.step is:
+如果你在物理世界的渲染环节使用这种方法，你会发现刚体的速度会依赖于我们此时运行world的帧率。在移动设备上，帧率经常会被覆盖为30帧，而不是我们在pc端得到的60帧。
 
-`world.step(`
-   `fixedTimeStep,`
-   `timeSinceLastCall,`
-   `maxSubSteps`
-`);`
+The full signature of World.prototype.step is:
+World.prototype.step的完整情况是这样的：
+
+
+    world.step(
+       fixedTimeStep,
+       timeSinceLastCall,
+       maxSubSteps
+    );
 
 If you pass all three parameters, p2.js will make sure that your simulation runs at the same pace at every frame rate.
 
-`// Frame rate independent! Success!`
-`var fixedTimeStep = 1 / 60, maxSubSteps = 10, lastTimeMilliseconds;`
-`requestAnimationFrame(function animloop(timeMilliseconds){`
-    `requestAnimationFrame(animloop);`
-    `var timeSinceLastCall = 0;`
-    `if(timeMilliseconds !== undefined && lastTimeMilliseconds !== undefined){`
-        `timeSinceLastCall = (timeMilliseconds - lastTimeMilliseconds) / 1000;`
-    `}`
-    `world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);`
-    `lastTimeMilliseconds = timeMilliseconds;`
-`}`
+如果你把这三个参数都忽略掉，p2.js会让你的world在每一帧上都以相同的步调运行。
+
+
+
+    // Frame rate independent! Success!
+    var fixedTimeStep = 1 / 60, maxSubSteps = 10, lastTimeMilliseconds;
+    requestAnimationFrame(function animloop(timeMilliseconds){
+        requestAnimationFrame(animloop);
+    var timeSinceLastCall = 0;
+    if(timeMilliseconds !== undefined && lastTimeMilliseconds !== undefined){
+        timeSinceLastCall = (timeMilliseconds - lastTimeMilliseconds) / 1000;
+    }
+    world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);
+    lastTimeMilliseconds = timeMilliseconds;
+}
 
 But how does this work?
 
+这是怎么工作的呢？
+
 You've already used the first parameter. Each time p2.js moves the time forward, it will progress its internal physics clock by this value. If you only pass this parameter, p2.js will take a single fixed step forward in time and use this time step.
+
+如果你使用第一个参数fixedTimeStep的话，那么每当p2.js让时间前进的时候，它都会推进它内部的物理时钟用这个参数值。
 
 The second parameter, timeSinceLastCall, is simply the delta time since you last called the method. p2.js has an internal "wall clock" that it will accumulate this value onto.
 
+第二个参数timeSinceLastCall，规定每隔多长的时间唤醒 world.step()方法。p2.js有个内置的“挂钟”，会把**每隔多长**这个时间的累积量映射出来。
+
 When you call the method with three arguments, p2.js will do fixed steps until the "physics clock" is in sync with the "wall clock". This is the trick to get framerate independence. The last parameter should be self-explanatory: it's the maximum number of fixed steps to use for each step() call.
+
+当你把三个参数都传给world.step()方法时，p2.js会执行fixed steps直到“物理时钟”和“挂钟”的时间同步了。这个花招是为了得到独立的帧速率。最后一个参数 maxSubSteps就不要解释了：这个就是每次使用world.step()方法时，规定最大的fixed steps。
 
 It's important that timeSinceLastCall is always less than maxSubSteps * fixedTimeStep, otherwise you are losing time.
 
+切记，timeSinceLastCall 的值总是要小于 maxSubSteps * fixedTimeStep，否则的话你就是在流失时间了。
+
 Note that the time values are measured in seconds, and not milliseconds. A common and easy mistake is to just pass it the value passed by requestAnimationFrame, Date.now() or performance.now(). This mistake can give strange results such as: No framerate dependence no matter what you do. Objects not moving at all until you apply a huge force and then they give huge acceleration. Simply divide the time by 1000 before passing to step().
 
-## fixedTimeStep size
+请记住这里的时间值是以秒来衡量的，不是毫秒。人们在使用requestAnimationFrame, Date.now() 和 performance.now()时经常犯这样的错误。这会导致一些莫名奇怪的bug出现，比如：无论如何都是帧速率独立。刚体不会动直到你给它施加一个巨大的力并且随之它会拥有巨大的加速度。在运行step()方法之前把时间除以1000，问题就解决了。
+
+
+## fixedTimeStep size（固定时间步的大小）
 
 By decreasing the size of fixedTimeStep, you are increasing the "resolution" of the simulation. If you are finding that your objects are moving very fast and escaping from your walls instead of colliding with them, then one way to help fix this problem is by decreasing fixedTimeStep. If you do this, then you will need to increase maxSubSteps to ensure that timeSinceLastCall < maxSubSteps * fixedTimeStep.
 
-## Interpolation（传值）
+减少fixedTimeStep（固定时间步），可以增加模拟的世界的“分辨率”。如果你发现你的物体移动得非常快，并且不经碰撞直接脱离墙体，那么你可以通过减少时间步fixedTimeStep来纠正这个问题。并且要记得增加maxSubSteps的值以确保符合要求timeSinceLastCall < maxSubSteps * fixedTimeStep。
+
+
+## Interpolation（插值）
 
 Another thing that p2.js does is interpolation of movement. If you pass all three parameters to world.step(), then you'll get an interpolated position for each Body via body.interpolatedPosition and body.interpolatedAngle. The movement will look a lot smoother if you use these values for rendering instead of .position and .angle.
 
+p2.js是动态传值的。如果你传三个参数值给world.step()方法，那么你会得到一个为每个刚体插值的位置通过  body.interpolatedPosition 和 body.interpolatedAngle。比起body.position and body.angle ，使用body.interpolatedPosition and body.interpolatedAngle去渲染物理世界能让动作看起来更流畅。
+
+
 Example
 
-`var maxSubSteps = 10;`
-`var fixedTimeStep = 1 / 60;`
-`var lastTimeSeconds;`
-`function animate(t){`
-    `requestAnimationFrame(animate);`
-    `var timeSeconds = t / 1000;`
-    `lastTimeSeconds = lastTimeSeconds || timeSeconds;`
-    `var timeSinceLastCall = timeSeconds - lastTimeSeconds;`
-    `world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);`
-    `renderBody(body.interpolatedPosition, body.interpolatedAngle);`
-`}`
-`requestAnimationFrame(animate);`
+    var maxSubSteps = 10;
+    var fixedTimeStep = 1 / 60;
+    var lastTimeSeconds;
+    function animate(t){
+        requestAnimationFrame(animate);
+        var timeSeconds = t / 1000;
+        lastTimeSeconds = lastTimeSeconds || timeSeconds;
+        var timeSinceLastCall = timeSeconds - lastTimeSeconds;
+        world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);
+        renderBody(body.interpolatedPosition, body.interpolatedAngle);
+    }
+requestAnimationFrame(animate);
 
 # Solvers(求解器)
 A solver is an algorithm for solving a linear systems of equations. In p2.js, it resolves constraints, contacts, and friction.
@@ -407,9 +470,9 @@ A solver is an algorithm for solving a linear systems of equations. In p2.js, it
 
 There are currently two solvers in p2.js. The most stable one is the GSSolver. This solver is iterative, which means that it converges to a solution in a number of iterations. In general, more iterations means better solution.
 
-`world.solver = new GSSolver();`
-`world.solver.iterations =  5; // Fast, but contacts might look squishy...`
-`world.solver.iterations = 50; // Slow, but contacts look good!`
+    world.solver = new GSSolver();
+    world.solver.iterations =  5; // Fast, but contacts might look squishy...
+    world.solver.iterations = 50; // Slow, but contacts look good!
 
 ## Island solving（岛屿求解）
 
@@ -417,27 +480,27 @@ Instead of solving the whole system at once, one can split it into independent p
 
 This has most benefit if the islands can be solved in parallel, but it still has advantages when solving serially in a single thread, especially when the solver tolerance is larger than zero. The solver can then bail out very early for some islands of the simulation while other islands gets more iterations.
 
-`var world = new p2.World({`
-    `islandSplit: true`
-`});`
-`world.solver.tolerance = 0.01;`
+    var world = new p2.World({
+        islandSplit: true
+    });
+    world.solver.tolerance = 0.01;
 
 ## Solver parameters（求解器参数）
 
 The solver parameters are set on the Equation objects. You provide constraint stiffness and relaxation, like so:
 
-`equation.stiffness = 1e8;`
-`equation.relaxation = 4;`
-`equation.updateSpookParams(timeStep);`
+    equation.stiffness = 1e8;
+    equation.relaxation = 4;
+    equation.updateSpookParams(timeStep);
 
 You can think of stiffness as the stiffness of a spring, which gives a force F=-k*x where x is the displacement of the spring. Relaxation is corresponds to the number of time steps you need to take to stabilize the constraint (larger value leads to a softer contact).
 
 The mostly central equation types are ContactEquation and FrictionEquation. These equations are automatically created as contacts appear in your scene. To change the stiffness and relaxation of these, use the following ContactMaterial properties.
 
-`contactMaterial.stiffness = 1e8;`
-`contactMaterial.relaxation = 3;`
-`contactMaterial.frictionStiffness = 1e8;`
-`contactMaterial.frictionRelaxation = 3;`
+    contactMaterial.stiffness = 1e8;
+    contactMaterial.relaxation = 3;
+    contactMaterial.frictionStiffness = 1e8;
+    contactMaterial.frictionRelaxation = 3;
 
 You can also set stiffness and relaxation on Constraint equations. Just loop over all its equations one by one.
 
