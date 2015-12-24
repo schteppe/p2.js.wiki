@@ -1,5 +1,5 @@
 # 内容导航
-[GitHub](https://github.com/schteppe/p2.js/wiki/Chinese-wiki-%E4%B8%AD%E6%96%87%E7%BB%B4%E5%9F%BA/#GitHub1)
+[GitHub](https://github.com/schteppe/p2.js/wiki/Chinese-wiki-%E4%B8%AD%E6%96%87%E7%BB%B4%E5%9F%BA/GitHub1)
 Core concepts核心概念
 
 Hello p2.js
