@@ -16,7 +16,7 @@
 
 * [Constraints约束](#constraints%E7%BA%A6%E6%9D%9F)
 
-* [Equations均势](#equations%E5%9D%87%E5%8A%BF)
+* [Equations方程式](#equations%E5%9D%87%E5%8A%BF)
 
 * [Events事件](#events%E4%BA%8B%E4%BB%B6)
 
@@ -263,7 +263,7 @@ The body has mass and inertia. You can set the body mass when you create the bod
 # Constraints（约束）
 TODO
 
-# Equations（均势）
+# Equations（方程式）
 TODO
 
 # Events（事件）
