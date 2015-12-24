@@ -1,6 +1,6 @@
 # 内容导航
 
-[Core concepts核心概念][2]
+[Core concepts核心概念](2)
 
 Hello p2.js
 
