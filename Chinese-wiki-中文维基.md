@@ -72,11 +72,11 @@ World A physics world is a collection of bodies and constraints that interact to
 
 Solver The physics world has a solver that is used to resolve constraints.
 
-**Solver（求解器）**，物理世界有一个solver（求解器）专门用于处理约束情况。
+**Solver（求解器）**，物理世界的solver（求解器）专门用于处理约束情况。
 
 Units A unit is a way of measuring quantities such as length and time. In p2.js, we use meters-kilogram-second (MKS) units, and radians are used for angles. Do not use pixels for units.
 
-**Units（单位）**，就是用来测量长度、时间等等数量的单位啦。在p2.js中，我们用 meters-kilogram-second (MKS) 为单位，用弧度作为角度单位。不要用像素做单位哦。
+**Units（单位）**，就是用来测量长度、时间等等数量的单位。在p2.js中，我们用 meters-kilogram-second (MKS) 为单位，用弧度作为角度单位。不要用像素做单位哦。
 
 # Hello p2.js!
 
@@ -161,7 +161,7 @@ You will get the position and angle of the circle body printed to the console (n
 
 p2.js uses an own, stripped version of the glMatrix math library. The p2 vector methods are documented here. The glMatrix math functions are exposed through the library, so you can use them like this:
 
-在定义矩阵和向量方面，p2.js 使用一个特有的轻量级的的数学库[glMatrix](http://glmatrix.net/)。p2的向量方法记载[于此](http://schteppe.github.io/p2.js/docs/classes/vec2.html)。glMatrix库的数学函数都公开在这个库里面，所以你可以这样使用它们：
+在定义矩阵和向量方面，p2.js 使用一个特别的轻量级的的数学库[glMatrix](http://glmatrix.net/)。p2的向量方法记载[于此](http://schteppe.github.io/p2.js/docs/classes/vec2.html)。glMatrix库的数学函数都公开在这个库里面，所以你可以这样使用它们：
 
     var force = p2.vec2.fromValues(1,0);
     p2.vec2.add(body.force, body.force, force); // body.force += force
@@ -216,7 +216,7 @@ In JavaScript, you can use 32 valid groups (Math.pow(2,0) up to Math.pow(2,31)).
 
 # Bodies（刚体）
 
-## Body types（刚体类型）
+### Body types（刚体类型）
 
 The body can be one of three types, Body.STATIC, Body.KINEMATIC, and Body.DYNAMIC.
 刚体有三种类型，Body.STATIC, Body.KINEMATIC, and Body.DYNAMIC.
@@ -247,7 +247,7 @@ Kinematic类型刚体通过设置速度来控制，其他方面则和Static刚�
         type: Body.KINEMATIC
     });
 
-## Mass properties（质量属性）
+### Mass properties（质量属性）
 
 The body has mass and inertia. You can set the body mass when you create the body, or change it dynamically during simulation.
 刚体有质量和惯性。在创建刚体时你可以设置它的质量，或者在模拟物理世界时动态的设置质量值。
@@ -267,11 +267,11 @@ TODO
 TODO
 
 # Events（事件）
-## postStep
+### postStep
 
 The postStep event is probably where you want to apply forces on your bodies, since the forces are set to zero after each step.
 
-给刚体施加力的时候，你可能要用到步后postStep事件，在每一步后力都会逐渐变为0。
+给刚体施加力的时候，你可能要用到步后（postStep）事件，在每一步后力都会逐渐变为0。
 
 
     world.on("postStep", function(){
@@ -282,7 +282,7 @@ The postStep event is probably where you want to apply forces on your bodies, si
 
 Some events are fired during the execution of world.step(). This is great, because it allows you to modify the behavior of the step. But you have to be careful: if you for example remove a body during a step then the world will most likely break apart. Therefore: read the documentation for the events you use, and be careful!
 
-某些事件在执行orld.step()方法的时候会被销毁。这是极好的，这样你就可以改变步的行为了。千万小心：如果你像下面中的例子那样，在一个步期间就移除刚体，那么你的世界极有可能崩裂。因此：阅读清楚你所使用事件的文档要求。
+某些事件在执行world.step()方法的时候会被销毁。这是极好的，这样你就可以改变步的行为了。千万小心：如果你像下面中的例子那样，在一个步期间就移除刚体，那么你的世界极有可能崩裂。因此：阅读清楚你所使用事件的文档要求。
 
 Don't do this:
 别这样：
@@ -325,7 +325,7 @@ When two materials meet, phenomena like friction and restitution occur. You can 
 
 To define the friction and restitution for a material pair in p2.js, you must create a ContactMaterial.
 
-为了定义两个物体间的摩擦系数和弹性系数，我们的创建一个ContactMaterial（材料接触）。
+为了定义两个物体间的摩擦系数和弹性系数，我们得实例化一个ContactMaterial（材料接触）。
 
     var iceSteelContactMaterial = new p2.ContactMaterial(iceMaterial, steelMaterial, {
         friction : 0.03
@@ -338,7 +338,7 @@ The ContactMaterial holds many other properties such as restitution and surface 
 
 If there is a contact between to shapes that don't have a ContactMaterial, then a default contact material is used. This contact material can be reached via world.defaultContactMaterial.
 
-如果两块材料间的接触情况ContactMaterial没有被设置，则使用默认的ContactMaterial
+如果两块材料间的接触（ContactMaterial）没有被设置，则会使用默认的ContactMaterial
 
 # World（世界）
 
@@ -346,7 +346,7 @@ If there is a contact between to shapes that don't have a ContactMaterial, then 
 
 Gravity is global in the World, and it will be applied to all bodies each time step. You can set and get the current gravity vector from world.gravity.
 
-Gravity（重力）是全局的，它会被运用在所有刚体上，每一步都会。通过world.gravity，你可以设置和获得当前的重力向量。
+Gravity（重力）是全局的，它会被运用在所有刚体上，每一步都会。通过`world.gravity`，你可以设置和获得当前的重力向量。
 
     world.gravity[0] = 0;     // x
     world.gravity[1] = -9.82; // y
@@ -374,9 +374,9 @@ There are times when you don't want to apply gravity to all bodies. In this case
 
 ## Stepping the world（步进世界）
 
-When you simply want to move the simulation forward in time, you run world.step(fixedTimeStep), where fixedTimeStep is the "resolution" of your physics simulation.
+When you simply want to move the simulation forward in time, you run `world.step(fixedTimeStep)`, where fixedTimeStep is the "resolution" of your physics simulation.
 
-当你只想按照时间向前模拟world，你可以运行方法world.step(fixedTimeStep)，fixedTimeStep将会决定模拟的世界的“分辨率”。
+当你只想按照时间向前模拟world，你可以运行方法`world.step(fixedTimeStep)`，fixedTimeStep将会决定模拟的世界的“分辨率”。
 
     // Framerate dependent - Fail!
     var fixedTimeStep = 1 / 60;
@@ -390,7 +390,7 @@ If you try using this method in your rendering loop, you'll soon notice that the
 如果你在物理世界的渲染环节使用这种方法，你会发现刚体的速度会依赖于我们此时运行world的帧率。在移动设备上，帧率经常会被覆盖为30帧，而不是我们在pc端得到的60帧。
 
 The full signature of World.prototype.step is:
-World.prototype.step的完整情况是这样的：
+`World.prototype.step`的完整情况是这样的：
 
 
     world.step(
@@ -427,33 +427,33 @@ You've already used the first parameter. Each time p2.js moves the time forward,
 
 The second parameter, timeSinceLastCall, is simply the delta time since you last called the method. p2.js has an internal "wall clock" that it will accumulate this value onto.
 
-第二个参数timeSinceLastCall，规定每隔多长的时间唤醒 world.step()方法。p2.js有个内置的“挂钟”，会把**每隔多长**这个时间的累积量映射出来。
+第二个参数timeSinceLastCall，规定每隔多长的时间唤醒 `world.step()`方法。p2.js有个内置的“挂钟”，会把**每隔多长**这个时间的累积量映射出来。
 
 When you call the method with three arguments, p2.js will do fixed steps until the "physics clock" is in sync with the "wall clock". This is the trick to get framerate independence. The last parameter should be self-explanatory: it's the maximum number of fixed steps to use for each step() call.
 
-当你把三个参数都传给world.step()方法时，p2.js会执行fixed steps直到“物理时钟”和“挂钟”的时间同步了。这个花招是为了得到独立的帧速率。最后一个参数 maxSubSteps就不要解释了：这个就是每次使用world.step()方法时，规定最大的fixed steps。
+当你把三个参数都传给`world.step()`方法时，p2.js会执行fixed steps直到“物理时钟”和“挂钟”的时间同步了。这个花招是为了得到独立的帧速率。最后一个参数 maxSubSteps就不要解释了：这个就是每次使用`world.step()`方法时，规定最大的fixed steps。
 
 It's important that timeSinceLastCall is always less than maxSubSteps * fixedTimeStep, otherwise you are losing time.
 
-切记，timeSinceLastCall 的值总是要小于 maxSubSteps * fixedTimeStep，否则的话你就是在流失时间了。
+切记，`timeSinceLastCall` 的值总是要小于 `maxSubSteps * fixedTimeStep`，否则的话你就是在流失时间了。
 
 Note that the time values are measured in seconds, and not milliseconds. A common and easy mistake is to just pass it the value passed by requestAnimationFrame, Date.now() or performance.now(). This mistake can give strange results such as: No framerate dependence no matter what you do. Objects not moving at all until you apply a huge force and then they give huge acceleration. Simply divide the time by 1000 before passing to step().
 
-请记住这里的时间值是以秒来衡量的，不是毫秒。人们在使用requestAnimationFrame, Date.now() 和 performance.now()时经常犯这样的错误。这会导致一些莫名奇怪的bug出现，比如：无论如何都是帧速率独立。刚体不会动直到你给它施加一个巨大的力并且随之它会拥有巨大的加速度。在运行step()方法之前把时间除以1000，问题就解决了。
+请记住这里的时间值是以秒来衡量的，不是毫秒。人们在使用`requestAnimationFrame`, `Date.now()` 和 `performance.now()`时经常犯这样的错误。这会导致一些莫名奇怪的bug出现，比如：无论如何都是帧速率独立。刚体不会动直到你给它施加一个巨大的力并且随之它会拥有巨大的加速度。在运行`step()`方法之前把时间除以1000，问题就解决了。
 
 
 ## fixedTimeStep size（固定时间步的大小）
 
 By decreasing the size of fixedTimeStep, you are increasing the "resolution" of the simulation. If you are finding that your objects are moving very fast and escaping from your walls instead of colliding with them, then one way to help fix this problem is by decreasing fixedTimeStep. If you do this, then you will need to increase maxSubSteps to ensure that timeSinceLastCall < maxSubSteps * fixedTimeStep.
 
-减少fixedTimeStep（固定时间步），可以增加模拟的世界的“分辨率”。如果你发现你的物体移动得非常快，并且不经碰撞直接脱离墙体，那么你可以通过减少时间步fixedTimeStep来纠正这个问题。并且要记得增加maxSubSteps的值以确保符合要求timeSinceLastCall < maxSubSteps * fixedTimeStep。
+减少fixedTimeStep（固定时间步），可以增加模拟的世界的“分辨率”。如果你发现你的物体移动得非常快，并且不经碰撞直接脱离墙体，那么你可以通过减少时间步fixedTimeStep来纠正这个问题。并且要记得增加maxSubSteps的值以确保符合要求`timeSinceLastCall < maxSubSteps * fixedTimeStep`。
 
 
 ## Interpolation（插值）
 
 Another thing that p2.js does is interpolation of movement. If you pass all three parameters to world.step(), then you'll get an interpolated position for each Body via body.interpolatedPosition and body.interpolatedAngle. The movement will look a lot smoother if you use these values for rendering instead of .position and .angle.
 
-p2.js是动态传值的。如果你传三个参数值给world.step()方法，那么你会得到一个为每个刚体插值的位置通过  body.interpolatedPosition 和 body.interpolatedAngle。比起body.position and body.angle ，使用body.interpolatedPosition and body.interpolatedAngle去渲染物理世界能让动作看起来更流畅。
+p2.js是动态传值的。如果你传三个参数值给`world.step()`方法，那么你会得到一个为每个刚体插值的位置通过  `body.interpolatedPosition` 和 body.interpolatedAngle。比起`body.position and body.angle` ，使用`body.interpolatedPosition` and `body.interpolatedAngle`去渲染物理世界能让动作看起来更流畅。
 
 
 Example
