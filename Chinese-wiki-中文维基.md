@@ -538,27 +538,27 @@ The demo framework has an interactive menu to the right. Use it to：
 
 demo框架在world的右边做了一个交互菜单。你可以用它：
 
-Interact with objects via the mouse (pick and pull)
+    Interact with objects via the mouse (pick and pull)
 
-在(pick and pull)模式下，可以用鼠标和物体互动。
-Create new objects on the fly
+    在(pick and pull)模式下，可以用鼠标和物体互动。
+    Create new objects on the fly
 
-在非(pick and pull)模式下，可以飞速创建新物体。
-Pause and play simulation
+    在非(pick and pull)模式下，可以飞速创建新物体。
+    Pause and play simulation
 
-暂停和继续模拟。
-Manually stepping through the simulation
+    暂停和继续模拟。
+    Manually stepping through the simulation
 
-手动地步进通过模拟。
-Control simulation parameters such as step size, max sub steps, etc.
+    手动地步进通过模拟。
+    Control simulation parameters such as step size, max sub steps, etc.
 
-控制模拟参数，比如 step size, max sub steps等等。
-Change gravity
+    控制模拟参数，比如 step size, max sub steps等等。
+    Change gravity
 
-改变重力。
-Tweak global solver parameters (iterations, stiffness, relaxation, tolerance)
+    改变重力。
+    Tweak global solver parameters (iterations, stiffness, relaxation, tolerance)
 
-改变全局的求解器参数(iterations, stiffness, relaxation, tolerance)。
+    改变全局的求解器参数(iterations, stiffness, relaxation, tolerance)。
 
 # Limitations（限制）
 TODO
