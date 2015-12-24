@@ -1,36 +1,36 @@
 # 内容导航
 
-1. [Core concepts核心概念](#core-concepts%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5)
+* [Core concepts核心概念](#core-concepts%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5)
 
-1. [Hello p2.js](#hello-p2js)
+* [Hello p2.js](#hello-p2js)
 
-1. [Math](#math)
+* [Math](#math)
 
-1. [Collision碰撞](#collision%E7%A2%B0%E6%92%9E)
+* [Collision碰撞](#collision%E7%A2%B0%E6%92%9E)
 
-1. [Dynamics动力](#dynamics%E5%8A%9B%E5%AD%A6)
+* [Dynamics动力](#dynamics%E5%8A%9B%E5%AD%A6)
 
-1. [Shapes形状](#shapes%E5%BD%A2%E7%8A%B6)
+* [Shapes形状](#shapes%E5%BD%A2%E7%8A%B6)
 
-1. [Bodies刚体](#bodies%E5%88%9A%E4%BD%93)
+* [Bodies刚体](#bodies%E5%88%9A%E4%BD%93)
 
-1. [Constraints约束](#constraints%E7%BA%A6%E6%9D%9F)
+* [Constraints约束](#constraints%E7%BA%A6%E6%9D%9F)
 
-1. [Equations均势](#equations%E5%9D%87%E5%8A%BF)
+* [Equations均势](#equations%E5%9D%87%E5%8A%BF)
 
-1. [Events事件](#events%E4%BA%8B%E4%BB%B6)
+* [Events事件](#events%E4%BA%8B%E4%BB%B6)
 
-1. [Materials材料](#materials%E6%9D%90%E6%96%99)
+* [Materials材料](#materials%E6%9D%90%E6%96%99)
 
-1.[World世界](#world%E4%B8%96%E7%95%8C)
+* [World世界](#world%E4%B8%96%E7%95%8C)
 
-1. [Solvers求解器](#solvers%E6%B1%82%E8%A7%A3%E5%99%A8)
+* [Solvers求解器](#solvers%E6%B1%82%E8%A7%A3%E5%99%A8)
 
-1. [The Demo framework  demo的代码框架](#the-demo-frameworkdemo%E7%9A%84%E4%BB%A3%E7%A0%81%E6%A1%86%E6%9E%B6)
+* [The Demo framework  demo的代码框架](#the-demo-frameworkdemo%E7%9A%84%E4%BB%A3%E7%A0%81%E6%A1%86%E6%9E%B6)
 
-1.[Limitations限制](#limitations%E9%99%90%E5%88%B6)
+* [Limitations限制](#limitations%E9%99%90%E5%88%B6)
 
-1. [References 说明](#references%E8%AF%B4%E6%98%8E)
+* [References 说明](#references%E8%AF%B4%E6%98%8E)
 
 ***
 
