@@ -1,8 +1,8 @@
 # 内容导航
 
-[qq](# Core concepts核心概念)
+[Core concepts核心概念](#Core concepts核心概念)
 
-Hello p2.js
+[Hello p2.js](#Hello p2.js)
 
 Math
 
