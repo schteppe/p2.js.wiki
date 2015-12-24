@@ -1,5 +1,5 @@
 # 内容导航
-
+[GitHub](/#GitHub)
 Core concepts核心概念
 
 Hello p2.js
@@ -43,7 +43,7 @@ It's assumed that you are familiar with basic physics concepts, such as mass, fo
 使用p2框架前，你必须懂得基础的物理学概念，比如质量、力、扭力和推力。否则，你只能先上谷歌和维基百科了。由于p2.js是基于javascript语言编写的，显然你还得有js的编程能力。
 
 If you have questions or feedback, please create a new issue.
-
+[GitHub1](/#GitHub1)
 如果你有问题反馈的话，请发帖。
 
 # Core concepts核心概念
