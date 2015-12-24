@@ -1,6 +1,6 @@
 # 内容导航
 
-1. [Core concepts核心概念](#Core concepts核心概念)
+1. [Core concepts核心概念](#core-concepts%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5)
 
 1. [Hello p2.js](#Hello p2.js)
 
