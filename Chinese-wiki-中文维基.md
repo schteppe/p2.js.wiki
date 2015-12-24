@@ -265,7 +265,7 @@ TODO
 TODO
 
 # Events（事件）
-postStep
+## postStep
 
 The postStep event is probably where you want to apply forces on your bodies, since the forces are set to zero after each step.
 
@@ -467,7 +467,7 @@ Example
         world.step(fixedTimeStep, timeSinceLastCall, maxSubSteps);
         renderBody(body.interpolatedPosition, body.interpolatedAngle);
     }
-requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
 
 # Solvers(求解器)
 
