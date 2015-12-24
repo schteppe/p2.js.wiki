@@ -269,22 +269,28 @@ postStep
 
 The postStep event is probably where you want to apply forces on your bodies, since the forces are set to zero after each step.
 
+给刚体施加力的时候，你可能要用到步后postStep事件，在每一步后力都会逐渐变为0。
+
 
     world.on("postStep", function(){
         body.force[0] -= 10 * body.position[0];
     });
 
-## Events fired during step
+## Events fired during step（在步中销毁事件）
 
 Some events are fired during the execution of world.step(). This is great, because it allows you to modify the behavior of the step. But you have to be careful: if you for example remove a body during a step then the world will most likely break apart. Therefore: read the documentation for the events you use, and be careful!
 
+某些事件在执行orld.step()方法的时候会被销毁。这是极好的，这样你就可以改变步的行为了。千万小心：如果你像下面中的例子那样，在一个步期间就移除刚体，那么你的世界极有可能崩裂。因此：阅读清楚你所使用事件的文档要求。
+
 Don't do this:
+别这样：
 
     world.on("beginContact",function(evt){
         world.removeBody(evt.bodyA); // BAD!
     });
 
 Instead, you can save the removal until after the step:
+相反，你要保存这个需移除的刚体直到过了这个步：
 
     var removeBody;
     world.on("beginContact",function(evt){
@@ -464,21 +470,30 @@ Example
 requestAnimationFrame(animate);
 
 # Solvers(求解器)
+
 A solver is an algorithm for solving a linear systems of equations. In p2.js, it resolves constraints, contacts, and friction.
+
+一个solver就是一条解决一个线性方程组的运算法则。在p2.js,它处理着约束，接触，摩擦。
 
 ## GSSolver（高斯求解器）
 
 There are currently two solvers in p2.js. The most stable one is the GSSolver. This solver is iterative, which means that it converges to a solution in a number of iterations. In general, more iterations means better solution.
 
+在p2.js中有两种求解器，高斯求解器GSSolver是最稳固的了。这个求解器是重复的，设定好重复次数iterations后它能得出一个较平均的解。通常，重复次数越多，解也就越精确。
+
     world.solver = new GSSolver();
     world.solver.iterations =  5; // Fast, but contacts might look squishy...
     world.solver.iterations = 50; // Slow, but contacts look good!
 
-## Island solving（岛屿求解）
+## Island solving（岛屿处理）
 
 Instead of solving the whole system at once, one can split it into independent parts (called "islands") and solve them independently.
 
+不同于一次性处理整个系统，Island solving（岛屿处理）会把整体分割成独立的部分（亦称“岛屿”），然后去分别处理它们。
+
 This has most benefit if the islands can be solved in parallel, but it still has advantages when solving serially in a single thread, especially when the solver tolerance is larger than zero. The solver can then bail out very early for some islands of the simulation while other islands gets more iterations.
+
+岛屿并行处理，效果显然是最好的。而且有助于在单线程的状态下连续处理，特别是当solver tolerance求解器的容差大于0的时候。求解器能够很早的就保释一些岛屿，其他的岛屿则得到更多的重复次数
 
     var world = new p2.World({
         islandSplit: true
@@ -489,13 +504,20 @@ This has most benefit if the islands can be solved in parallel, but it still has
 
 The solver parameters are set on the Equation objects. You provide constraint stiffness and relaxation, like so:
 
+求解器的参数在Equation对象上设置。你要提供硬度和放松度，想这样：
+
     equation.stiffness = 1e8;
     equation.relaxation = 4;
     equation.updateSpookParams(timeStep);
 
 You can think of stiffness as the stiffness of a spring, which gives a force F=-k*x where x is the displacement of the spring. Relaxation is corresponds to the number of time steps you need to take to stabilize the constraint (larger value leads to a softer contact).
 
+你可以把硬度stiffness想象成一个弹簧spring的硬度，这个弹簧给出一个F=-k*x 的力，X代表弹簧的位移。
+放松度relaxation和时间步的数量一致，窝们用这个来稳定约束（Relaxation 值越大，接触越柔软）。
+
 The mostly central equation types are ContactEquation and FrictionEquation. These equations are automatically created as contacts appear in your scene. To change the stiffness and relaxation of these, use the following ContactMaterial properties.
+
+ContactEquation（接触方程） 和 FrictionEquation（摩擦方程）是最主要的方程类。这些方程是自动创建的。想改变接触的硬度和放松度，设置ContactMaterial的属性值：
 
     contactMaterial.stiffness = 1e8;
     contactMaterial.relaxation = 3;
@@ -504,24 +526,37 @@ The mostly central equation types are ContactEquation and FrictionEquation. Thes
 
 You can also set stiffness and relaxation on Constraint equations. Just loop over all its equations one by one.
 
+你也可以设置硬度和放松度在Constraint equations。只需遍历它所有的的方程式即可。
+
 # The Demo framework（demo的代码框架）
 
 To make it simple to debug and test the features of p2.js, a custom rendering library was made. This library is completely separated from p2.js, so you can replace it with your own renderer.
 
-The demo framework has an interactive menu to the right. Use it to
+为了能简便的调试p2.js的特性，我们自制了一个渲染库。这个库和p2.js库完全独立，所以你可以用自己的渲染库来替换掉它。
+
+The demo framework has an interactive menu to the right. Use it to：
+
+demo框架在world的右边做了一个交互菜单。你可以用它：
 
 Interact with objects via the mouse (pick and pull)
+在(pick and pull)模式下，可以用鼠标和物体互动。
 Create new objects on the fly
+在非(pick and pull)模式下，可以飞速创建新物体。
 Pause and play simulation
+暂停和继续模拟。
 Manually stepping through the simulation
+手动地步进通过模拟。
 Control simulation parameters such as step size, max sub steps, etc.
+控制模拟参数，比如 step size, max sub steps等等。
 Change gravity
+改变重力。
 Tweak global solver parameters (iterations, stiffness, relaxation, tolerance)
+改变全局的求解器参数(iterations, stiffness, relaxation, tolerance)。
 
 # Limitations（限制）
 TODO
 
 # References（说明）
 p2.js is based on the literature from the course Visual Interactive Simulation at Umeå University. Dive into the course readings and lab information if you want to know more about how the physics engine works!
-Status API Training Shop Blog About Pricing
-© 2015 GitHub, Inc. Terms P
+
+p2.js发轫于默奥大学的视觉交互模拟课程成果。如果你想深入了解物理引擎是如何工作的，赶紧钻到课程资料和实验讯息里去吧！
