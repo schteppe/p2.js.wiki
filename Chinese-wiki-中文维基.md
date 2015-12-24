@@ -38,7 +38,7 @@
 Welcome to the p2.js manual. This manual is supposed to cover the things that the automatically generated documentation don't. It should cover the majority of the p2.js API from the latest release (see releases).  
 
 
-欢迎使用p2.js手册。这篇手册的目的在于覆盖p2.js API文档中没有提及的知识点，点击进入API文档地址。
+欢迎使用p2.js手册。这篇手册的目的在于覆盖p2.js API文档中没有提及的知识点，[点击进入API文档地址](http://schteppe.github.io/p2.js/docs)。
 
 It's assumed that you are familiar with basic physics concepts, such as mass, force, torque, and impulses. If not, consult Google and/or Wikipedia. p2.js is written in JavaScript, and hence you are also expected to be experienced in JavaScript programming.
 
@@ -46,7 +46,7 @@ It's assumed that you are familiar with basic physics concepts, such as mass, fo
 
 If you have questions or feedback, please create a new issue.
 
-如果你有问题反馈的话，请发帖。
+如果你有问题反馈的话，[请发帖](https://github.com/schteppe/p2.js)。
 
 # Core concepts核心概念
 
@@ -161,7 +161,7 @@ You will get the position and angle of the circle body printed to the console (n
 
 p2.js uses an own, stripped version of the glMatrix math library. The p2 vector methods are documented here. The glMatrix math functions are exposed through the library, so you can use them like this:
 
-在定义矩阵和向量方面，p2.js 使用一个特有的轻量级的的数学库glMatrix。p2的向量方法记载于此。glMatrix库的数学函数都公开在这个库里面，所以你可以这样使用它们：
+在定义矩阵和向量方面，p2.js 使用一个特有的轻量级的的数学库[glMatrix](http://glmatrix.net/)。p2的向量方法记载[于此](http://schteppe.github.io/p2.js/docs/classes/vec2.html)。glMatrix库的数学函数都公开在这个库里面，所以你可以这样使用它们：
 
     var force = p2.vec2.fromValues(1,0);
     p2.vec2.add(body.force, body.force, force); // body.force += force
@@ -181,7 +181,7 @@ The available shapes are Box, Capsule, Circle, Convex, Heightfield, Line, Partic
 
 You can use bit masks to enable or disable collisions between individual groups of shapes. For a full explanation, see this tutorial.
 
-用**位掩饰bit masks**遮罩你就可以开启或者是禁止各组形状间的碰撞，当然我们得先给形状分组（groups）。更多相关知识，请看这个教程。
+用**位掩饰bit masks**遮罩你就可以开启或者是禁止各组形状间的碰撞，当然我们得先给形状分组（groups）。更多相关知识，[请看这个教程](http://www.aurelienribon.com/blog/2011/07/box2d-tutorial-collision-filtering/)。
 
     // Setup bits for each available group
     var PLAYER = Math.pow(2,0),
@@ -334,7 +334,7 @@ To define the friction and restitution for a material pair in p2.js, you must cr
 
 The ContactMaterial holds many other properties such as restitution and surface velocity.
 
-ContactMaterial还可以规定材料间接触时的其他属性，比如弹性、表面速度。
+[ContactMaterial](http://schteppe.github.io/p2.js/docs/classes/ContactMaterial.html)还可以规定材料间接触时的其他属性，比如弹性、表面速度。
 
 If there is a contact between to shapes that don't have a ContactMaterial, then a default contact material is used. This contact material can be reached via world.defaultContactMaterial.
 
@@ -481,7 +481,7 @@ A solver is an algorithm for solving a linear systems of equations. In p2.js, it
 
 There are currently two solvers in p2.js. The most stable one is the GSSolver. This solver is iterative, which means that it converges to a solution in a number of iterations. In general, more iterations means better solution.
 
-在p2.js中有两种求解器，高斯求解器GSSolver是最稳固的了。这个求解器是重复的，设定好重复次数iterations后它能得出一个较平均的解。通常，重复次数越多，解也就越精确。
+在p2.js中有两种求解器，高斯求解器[GSSolver](http://schteppe.github.io/p2.js/docs/classes/GSSolver.html)是最稳固的了。这个求解器是[重复的](http://en.wikipedia.org/wiki/Iterative_method)，设定好重复次数iterations后它能得出一个较平均的解。通常，重复次数越多，解也就越精确。
 
     world.solver = new GSSolver();
     world.solver.iterations =  5; // Fast, but contacts might look squishy...
@@ -568,4 +568,4 @@ TODO
 # References（说明）
 p2.js is based on the literature from the course Visual Interactive Simulation at Umeå University. Dive into the course readings and lab information if you want to know more about how the physics engine works!
 
-p2.js发轫于默奥大学的视觉交互模拟课程成果。如果你想深入了解物理引擎是如何工作的，赶紧钻到课程资料和实验讯息里去吧！
+p2.js发轫于默奥大学的[**视觉交互模拟课程**](http://www8.cs.umu.se/kurser/5DV058/)成果。如果你想深入了解物理引擎是如何工作的，赶紧钻到课程资料和实验讯息里去吧！
