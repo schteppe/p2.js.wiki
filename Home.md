@@ -190,9 +190,34 @@ Constraint motors can be used in many ways. You can use motors to control positi
 
 ## RevoluteConstraint
 
+A revolute constraint forces two bodies to share a common anchor point, often called a *hinge point*. The revolute constraint has a single degree of freedom: the relative rotation of the two bodies. This is called the *constraint angle*.
+
+To specify a revolute you need to provide two bodies and a single anchor point in world space. The initialization function assumes that the bodies are already in the correct position. Alternatively, you can initialize tge constraint using two anchor points defined locally in each body.
+
+In this example, two bodies are connected by a revolute joint at the first body's center of mass.
+
+    var constraint = new RevoluteConstraint ({
+        bodyA: bodyA,
+        bodyB: bodyB,
+        worldPivot: bodyA.position
+    });
+
+The revolute joint angle is positive when bodyB rotates CCW about the angle point. Like all angles in p2.js, the revolute angle is measured in radians. By convention the revolute joint angle is zero when the joint is created using Initialize(), regardless of the current rotation of the two bodies.
+
+In some cases you might wish to control the constraint angle. For this, the revolute constraint can optionally simulate a constraint limit and/or a motor.
+
+A limit forces the angle to remain between a lower and upper bound. The limit will apply as much torque as needed to make this happen. The limit range should include zero, otherwise the joint will lurch when the simulation begins.
+
+A motor allows you to specify the joint speed (the time derivative of the angle). The speed can be negative or positive. A motor can have infinite force, but this is usually not desirable. Recall the eternal question:
+
+*"What happens when an irresistible force meets an immovable object?"*
+
+I can tell you it's not pretty. So you can provide a maximum torque for the constraint motor. The motor will maintain the specified speed unless the required torque exceeds the specified maximum. When the maximum torque is exceeded, the motor will slow down and can even reverse.
+You can use a motor to simulate friction. Just set the motor speed to zero, and set the maximum torque to some small, but significant value. The motor will try to prevent the constraint from rotating, but will yield to a significant load.
+
 ## DistanceConstraint
 
-One of the simplest constraints is a distance constraint, which says that the distance between two points on two bodies must be constant. When you specify a distance constraint you specify the two anchor points in world coordinates. The first anchor point is connected to body A and the second anchor point is connected to body B. These points imply the length of the distance constraint.
+One of the simplest constraints is a distance constraint, which says that the distance between two points on two bodies must be constant. When you specify a distance constraint you specify the two anchor points in local body coordinates. If you don't provide a distance parameter, the current distance will be used.
 
 The distance constraint can also be made soft, like a spring-damper connection. Softness is achieved by tuning two constants: stiffness and relaxation. Think of the stiffness as the frequency of a harmonic oscillator (like a guitar string).
 
