@@ -192,6 +192,13 @@ Constraint motors can be used in many ways. You can use motors to control positi
 
 ## DistanceConstraint
 
+One of the simplest constraints is a distance constraint, which says that the distance between two points on two bodies must be constant. When you specify a distance constraint you specify the two anchor points in world coordinates. The first anchor point is connected to body A and the second anchor point is connected to body B. These points imply the length of the distance constraint.
+
+The distance constraint can also be made soft, like a spring-damper connection. Softness is achieved by tuning two constants: stiffness and relaxation. Think of the stiffness as the frequency of a harmonic oscillator (like a guitar string).
+
+    distanceConstraint.setStiffness(10);
+    distanceConstraint.setRelaxation(4);
+
 ## GearConstraint
 
 ## HingeConstraint
