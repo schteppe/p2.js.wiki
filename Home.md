@@ -202,7 +202,7 @@ In this example, two bodies are connected by a revolute joint at the first body'
         worldPivot: bodyA.position
     });
 
-The revolute joint angle is positive when bodyB rotates CCW about the angle point. Like all angles in p2.js, the revolute angle is measured in radians. By convention the revolute joint angle is zero when the joint is created using Initialize(), regardless of the current rotation of the two bodies.
+The revolute joint angle is positive when bodyB rotates CCW about the angle point. Like all angles in p2.js, the revolute angle is measured in radians. By convention the revolute joint angle is zero when the joint is created, regardless of the current rotation of the two bodies.
 
 In some cases you might wish to control the constraint angle. For this, the revolute constraint can optionally simulate a constraint limit and/or a motor.
 
