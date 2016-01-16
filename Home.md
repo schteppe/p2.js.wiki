@@ -236,7 +236,7 @@ Every Constraint have a number of Equations that should be solved by the Solver.
 
 It was mentioned that a Constraint removes a number of degrees of freedom between two bodies. Each Equation removes one degree of freedom.
 
-As an example, the LockConstraint which removes all degrees of freedom has one Equation that removes motion along X, one for Y, and one for rotation. Given that the third equation in the LockConstraint is for rotational motion, the statement ```lockConstraint.equations[0].enabled=false;``` will stop locking the angle between the bodies.
+As an example, the LockConstraint (which removes all three degrees of freedom) has one Equation that removes motion along X, one for Y, and one for rotation. Given that the third equation in the LockConstraint is for rotational motion, the statement ```lockConstraint.equations[0].enabled=false;``` will stop locking the angle between the bodies.
 
 # Events
 
