@@ -228,10 +228,15 @@ The distance constraint can also be made soft, like a spring-damper connection. 
 
 ## HingeConstraint
 
-## PriamaticConstraint
+## PrismaticConstraint
 
 # Equations
-TODO
+
+Every Constraint have a number of Equations that should be solved by the Solver. In most cases, the user don't have to deal with Equations directly but they can be useful sometimes.
+
+It was mentioned that a Constraint removes a number of degrees of freedom between two bodies. Each Equation removes one degree of freedom.
+
+As an example, the LockConstraint which removes all degrees of freedom has one Equation that removes motion along X, one for Y, and one for rotation. Given that the third equation in the LockConstraint is for rotational motion, the statement ```lockConstraint.equations[0].enabled=false;``` will stop locking the angle between the bodies.
 
 # Events
 
