@@ -4,7 +4,7 @@
 * [Panda.js](http://www.pandajs.net/) ([plugin notes](https://github.com/ekelokorpi/panda.js-plugins/tree/master/p2))
 * [p2Pixi](https://github.com/TomWHall/p2Pixi)
 * [Goo Engine](http://www.goocreate.com/)
-* [SuperPowers](https://sparklinlabs.com/)
+* [Superpowers](http://superpowers-html5.com/)
 
 ## Other
 
