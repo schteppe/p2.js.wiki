@@ -9,6 +9,7 @@
 ## Other
 
 * [Amaze](https://github.com/htdt/amaze)
+* [My Disney Star Cafe](http://games.disney.co.uk/disney-channel/my-disney-star-cafe)
 * [Google I/O 2015 Experiment](http://www.chromeexperiments.com/detail/io-2015-experiment)
 * [Pixilights, a Christmas Experiment](http://www.goodboydigital.com/pixijs/pixilights/) by [Mat Groves](https://twitter.com/Doormat23)
 * [Super-snowman](http://super-snowman.com) by [Harts Antler](https://plus.google.com/+HartsAntler)
