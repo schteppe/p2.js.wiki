@@ -22,7 +22,7 @@
 * [PhysicsToy](http://www.physicstoy.com/) by schteppe
 * [Volley](https://github.com/mohebifar/volley) Volleyball game made with Phaser.
 * Descensus: Game by [Boolean Operations](http://booleanoperations.com/) for [Android](https://play.google.com/store/apps/details?id=nz.co.booleanoperations.descensus) and [browser](http://booleanoperations.co.nz/descensus/)
-* [WingMod](https://www.reddit.com//r/playmygame/comments/4m9ypu/wingmod_25d_browserbased_shooter), Wingmod: 2.5D browser-based shooter
+* [WingMod](https://www.reddit.com//r/playmygame/comments/4m9ypu/wingmod_25d_browserbased_shooter), 2.5D browser-based shooter
 * Tap Truck, a mobile game for [Android](https://play.google.com/store/apps/details?id=com.schteppe.taptruck) and [browser](https://goote.ch/c654fbff78b8452f8e0cf2788bfc94d1.scene/) by schteppe
 * [play_p2](https://github.com/playif/play_p2) - a Dart port of p2.js
 * [Trunks](http://christmasexperiments.com/xps/17/trunks/), a Christmas Experiment by [@ClChenebault_vL](http://twitter.com/ClChenebault_vL) & [@JulienSuard](http://twitter.com/JulienSuard) ([vine](https://vine.co/v/iALi0w96POj))
