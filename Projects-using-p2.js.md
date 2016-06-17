@@ -9,6 +9,7 @@
 ## Other
 
 * [Amaze](https://github.com/htdt/amaze)
+* [Foot Chinko](http://m.minijuegos.com/juego/footchinko-euro-2016)
 * [My Disney Star Cafe](http://games.disney.co.uk/disney-channel/my-disney-star-cafe)
 * [Refract](https://goote.ch/c4f8af0f2b4d4f9688133c826fc21695.scene/), a game by schteppe
 * [Google I/O 2015 Experiment](http://www.chromeexperiments.com/detail/io-2015-experiment)
