@@ -140,7 +140,13 @@ if(shapeA.collisionGroup & shapeB.collisionMask)!=0 && (shapeB.collisionGroup & 
     // The shapes can collide
 }
 ```
-In JavaScript, you can use 32 valid groups (```Math.pow(2,0)``` up to ```Math.pow(2,31)```). However, group ```Math.pow(2,0)``` won't collide with any other shape group, and group ```Math.pow(2,31)``` will collide with all other groups.
+
+In JavaScript, you can use 32 valid groups (`Math.pow(2,0)` up to ```Math.pow(2,31)```). If you use the mask `0` it won't match with any other shape group, and mask `-1` will match all groups.
+
+```js
+allCollisionsShape.collisionMask = -1;
+noCollisionsShape.collisionMask = 0;
+```
 
 # Bodies
 
