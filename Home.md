@@ -117,9 +117,9 @@ The available shapes are [Box](http://schteppe.github.io/p2.js/docs/classes/Box.
 You can use bit masks to enable or disable collisions between individual groups of shapes. For a full explanation, see [this tutorial](http://www.aurelienribon.com/blog/2011/07/box2d-tutorial-collision-filtering/).
 ```js
 // Setup bits for each available group
-var PLAYER = Math.pow(2,0),
-    ENEMY =  Math.pow(2,1),
-    GROUND = Math.pow(2,2)
+var PLAYER = Math.pow(2,0), // 00000000000000000000000000000001 in binary
+    ENEMY =  Math.pow(2,1), // 00000000000000000000000000000010 in binary
+    GROUND = Math.pow(2,2)  // 00000000000000000000000000000100 in binary
 
 // Put shapes into their groups
 player1Shape.collisionGroup = PLAYER;
