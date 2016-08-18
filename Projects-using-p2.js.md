@@ -27,3 +27,4 @@
 * Tap Truck, a mobile game for [Android](https://play.google.com/store/apps/details?id=com.schteppe.taptruck) and [browser](https://goote.ch/c654fbff78b8452f8e0cf2788bfc94d1.scene/) by schteppe
 * [play_p2](https://github.com/playif/play_p2) - a Dart port of p2.js
 * [Trunks](http://christmasexperiments.com/xps/17/trunks/), a Christmas Experiment by [@ClChenebault_vL](http://twitter.com/ClChenebault_vL) & [@JulienSuard](http://twitter.com/JulienSuard) ([vine](https://vine.co/v/iALi0w96POj))
+* [Duals.io](http://duals.io/) - multiplayer top-down shooter by TheMostWanted.
