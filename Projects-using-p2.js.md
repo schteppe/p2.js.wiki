@@ -28,3 +28,4 @@
 * [play_p2](https://github.com/playif/play_p2) - a Dart port of p2.js
 * [Trunks](http://christmasexperiments.com/xps/17/trunks/), a Christmas Experiment by [@ClChenebault_vL](http://twitter.com/ClChenebault_vL) & [@JulienSuard](http://twitter.com/JulienSuard) ([vine](https://vine.co/v/iALi0w96POj))
 * [Duals.io](http://duals.io/) - multiplayer top-down shooter by TheMostWanted.
+* [manygolf.club](https://manygolf.club/) - multiplayer mini golf by [Thomas Boyt](https://twitter.com/thomasABoyt).
