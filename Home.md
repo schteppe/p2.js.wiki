@@ -472,4 +472,4 @@ The demo framework has an interactive menu to the right. Use it to
 TODO
 
 # References
-p2.js is based on the literature from the course [Visual Interactive Simulation](http://www8.cs.umu.se/kurser/5DV058/) at Umeå University. Dive into the course readings and lab information if you want to know more about how the physics engine works!
+p2.js is based on the literature from the course [Visual Interactive Simulation](http://www8.cs.umu.se/kurser/5DV058/) at Umeå University. Dive into the course readings and lab information if you want to know more about how the physics engine works! One of the best readings to start with is probably the [SPOOK lab notes](http://www8.cs.umu.se/kurser/5DV058/VT15/lectures/SPOOKlabnotes.pdf).
