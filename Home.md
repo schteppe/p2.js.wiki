@@ -186,6 +186,14 @@ var body = new p2.Body({
 body.mass = 1;
 body.updateMassProperties();
 ```
+You can also change the type of the body dynamically, but in the same way, you have to update the mass properties.
+
+```js
+// Change body type dynamically
+body.type = p2.Body.KINEMATIC;
+body.updateMassProperties();
+```
+
 # Constraints
 
 Constraints are used to constrain bodies to each other. Typical examples in games include ragdolls, teeters, and pulleys. Constraints can be combined in many different ways to create interesting motions.
